@@ -1,0 +1,308 @@
+{
+  "rows": [
+    {
+      "job": "J01",
+      "title": "接口文档",
+      "unit": "CNY",
+      "due": 12000,
+      "signal": "APPROVED",
+      "quote": "验收通过了，120 元还没打款，周五统一处理。",
+      "text": "验收通过了，120 元还没打款，周五统一处理。",
+      "message": "M03",
+      "grounded": true,
+      "state": "WAIT",
+      "reason": "已验收，尚无到账凭据",
+      "action": "按约定结算日跟进",
+      "refs": [],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J02",
+      "title": "Webhook sample",
+      "unit": "USD",
+      "due": 4500,
+      "signal": "SENT",
+      "quote": "we sent the full $45 today. Check your account.",
+      "text": "Update: we sent the full $45 today. Check your account.",
+      "message": "M04",
+      "grounded": true,
+      "state": "MATCH",
+      "reason": "同币种有效入账与约定金额相符",
+      "action": "核实收款账户和来源后再记账",
+      "refs": [
+        "BANK-01"
+      ],
+      "evidence": 4500,
+      "matched": 4500
+    },
+    {
+      "job": "J03",
+      "title": "运行报告",
+      "unit": "sats",
+      "due": 1000,
+      "signal": "REVIEW",
+      "quote": "提交成功，奖励是 1,000 聪，需等待评审决定。",
+      "text": "提交成功，奖励是 1,000 聪，需等待评审决定。",
+      "message": "M05",
+      "grounded": true,
+      "state": "WAIT",
+      "reason": "仍在评审",
+      "action": "等验收结果",
+      "refs": [],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J04",
+      "title": "图标绘制",
+      "unit": "USDC",
+      "due": 1800,
+      "signal": "SENT",
+      "quote": "这套图标的 18 USDC 已经转出，请查收。",
+      "text": "这套图标的 18 USDC 已经转出，请查收。",
+      "message": "M06",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "币种不一致，流水为 USD",
+      "action": "核查原始流水，暂不确认",
+      "refs": [
+        "BANK-02"
+      ],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J05",
+      "title": "产品本地化",
+      "unit": "CNY",
+      "due": 29900,
+      "signal": "SENT",
+      "quote": "两笔都已汇出，99 元加 200 元，一共 299 元。",
+      "text": "两笔都已汇出，99 元加 200 元，一共 299 元。",
+      "message": "M07",
+      "grounded": true,
+      "state": "MATCH",
+      "reason": "同币种有效入账与约定金额相符",
+      "action": "核实收款账户和来源后再记账",
+      "refs": [
+        "BANK-03",
+        "BANK-04"
+      ],
+      "evidence": 29900,
+      "matched": 29900
+    },
+    {
+      "job": "J06",
+      "title": "API integration",
+      "unit": "USD",
+      "due": 6000,
+      "signal": "SENT",
+      "quote": "The $60 transfer went out yesterday.",
+      "text": "The $60 transfer went out yesterday. I've attached the payment slip.",
+      "message": "M08",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "通知称已付，未见对应入账",
+      "action": "索取交易凭证或检查到账延迟",
+      "refs": [],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J07",
+      "title": "短音频转写",
+      "unit": "CNY",
+      "due": 2500,
+      "signal": "DECLINED",
+      "quote": "该任务最终未通过验收，按约定不结算",
+      "text": "感谢试稿。该任务最终未通过验收，按约定不结算。",
+      "message": "M09",
+      "grounded": true,
+      "state": "CLOSED",
+      "reason": "通知称未通过，未见入账",
+      "action": "核对拒绝原因和申诉期限",
+      "refs": [],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J08",
+      "title": "Dataset cleanup",
+      "unit": "USD",
+      "due": 7500,
+      "signal": "SENT",
+      "quote": "Payment sent in full, USD 75. Please confirm the amount credited.",
+      "text": "Payment sent in full, USD 75. Please confirm the amount credited.",
+      "message": "M10",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "到账凭据与约定金额不符",
+      "action": "核对分期、费用和差额",
+      "refs": [
+        "BANK-05"
+      ],
+      "evidence": 7300,
+      "matched": 0
+    },
+    {
+      "job": "J09",
+      "title": "术语表续译",
+      "unit": "sats",
+      "due": 2000,
+      "signal": "SENT",
+      "quote": "已支付本次续译的 2,000 聪，回执见附件。",
+      "text": "已支付本次续译的 2,000 聪，回执见附件。",
+      "message": "M11",
+      "grounded": true,
+      "state": "MATCH",
+      "reason": "同币种有效入账与约定金额相符",
+      "action": "核实收款账户和来源后再记账",
+      "refs": [
+        "TEST-06"
+      ],
+      "evidence": 2000,
+      "matched": 2000
+    },
+    {
+      "job": "J10",
+      "title": "校对清单",
+      "unit": "USDC",
+      "due": 3000,
+      "signal": "UNCLEAR",
+      "quote": "已付款",
+      "text": "“已付款”是上个月那张截图的标题。这次这笔到底什么状态？",
+      "message": "M12",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "无法确认本次付款状态",
+      "action": "核对原文及对应任务编号",
+      "refs": [],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J11",
+      "title": "演示页面",
+      "unit": "CNY",
+      "due": 16000,
+      "signal": "SENT",
+      "quote": "演示页面的 160 元已转账，流水号见图。",
+      "text": "演示页面的 160 元已转账，流水号见图。",
+      "message": "M13",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "同一流水号关联了互相冲突的记录",
+      "action": "核查原始流水，暂不确认",
+      "refs": [
+        "BANK-07"
+      ],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J12",
+      "title": "投放插图",
+      "unit": "CNY",
+      "due": 16000,
+      "signal": "APPROVED",
+      "quote": "插图已验收，付款排在下周。",
+      "text": "插图已验收，付款排在下周。",
+      "message": "M14",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "同一流水号关联了互相冲突的记录",
+      "action": "核查原始流水，暂不确认",
+      "refs": [
+        "BANK-07"
+      ],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J13",
+      "title": "文档修订",
+      "unit": "sats",
+      "due": 900,
+      "signal": "UNCLEAR",
+      "quote": "上条说已支付，但银行刚刚冲正，后续安排待确认。",
+      "text": "上条说已支付，但银行刚刚冲正，后续安排待确认。",
+      "message": "M15",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "转账已冲正",
+      "action": "核查原始流水，暂不确认",
+      "refs": [
+        "TEST-08"
+      ],
+      "evidence": 0,
+      "matched": 0
+    },
+    {
+      "job": "J14",
+      "title": "Import tool",
+      "unit": "USD",
+      "due": 10000,
+      "signal": "REVIEW",
+      "quote": "Paid? No. We accepted your work but have not released the funds yet.",
+      "text": "Paid? No. We accepted your work but have not released the funds yet.",
+      "message": "M16",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "款项与通知状态不一致",
+      "action": "向付款方确认流水归属",
+      "refs": [
+        "BANK-09"
+      ],
+      "evidence": 10000,
+      "matched": 0
+    },
+    {
+      "job": "J15",
+      "title": "字幕排版",
+      "unit": "USDC",
+      "due": 750,
+      "signal": "SENT",
+      "quote": "7.50 USDC 的排版费用刚已转出。",
+      "text": "7.50 USDC 的排版费用刚已转出。",
+      "message": "M17",
+      "grounded": true,
+      "state": "MATCH",
+      "reason": "同币种有效入账与约定金额相符",
+      "action": "核实收款账户和来源后再记账",
+      "refs": [
+        "TEST-10"
+      ],
+      "evidence": 750,
+      "matched": 750
+    },
+    {
+      "job": "J16",
+      "title": "表单校验",
+      "unit": "CNY",
+      "due": 8800,
+      "signal": "SENT",
+      "quote": "我们这边显示 88 元已经付出",
+      "text": "我们这边显示 88 元已经付出，请你确认。",
+      "message": "M18",
+      "grounded": true,
+      "state": "REVIEW",
+      "reason": "银行仍在处理",
+      "action": "核查原始流水，暂不确认",
+      "refs": [
+        "BANK-11"
+      ],
+      "evidence": 0,
+      "matched": 0
+    }
+  ],
+  "totals": {
+    "CNY": 29900,
+    "USD": 4500,
+    "USDC": 750,
+    "sats": 2000
+  },
+  "duplicates": 1,
+  "message_count": 18,
+  "source_count": 13
+}

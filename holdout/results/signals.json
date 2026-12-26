@@ -1,0 +1,602 @@
+[
+  {
+    "id": "T01",
+    "label": "UNCLEAR",
+    "quote": "展架和海报的修图费一起转给你了，辛苦啦。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"展架和海报的修图费一起转给你了，辛苦啦。\"}",
+    "ms": 671,
+    "prompt": 205,
+    "completion": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "T02",
+    "label": "APPROVED",
+    "quote": "We approved the new map this morning. Payment is scheduled for Friday.",
+    "raw": "{\"label\": \"APPROVED\", \"quote\": \"We approved the new map this morning. Payment is scheduled for Friday.\"}",
+    "ms": 482,
+    "prompt": 203,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T03",
+    "label": "UNCLEAR",
+    "quote": "音频收到了，正在审核，晚点反馈。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"音频收到了，正在审核，晚点反馈。\"}",
+    "ms": 279,
+    "prompt": 199,
+    "completion": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "T04",
+    "label": "SENT",
+    "quote": "Just paid your invoice for the six icons.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"Just paid your invoice for the six icons.\"}",
+    "ms": 267,
+    "prompt": 202,
+    "completion": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "T05",
+    "label": "UNCLEAR",
+    "quote": "译稿漏掉了整页素菜，这次我们拒收。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"译稿漏掉了整页素菜，这次我们拒收。\"}",
+    "ms": 370,
+    "prompt": 203,
+    "completion": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "T06",
+    "label": "UNCLEAR",
+    "quote": "Has the payment for the show notes gone through yet?",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"Has the payment for the show notes gone through yet?\"}",
+    "ms": 307,
+    "prompt": 200,
+    "completion": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "T07",
+    "label": "SENT",
+    "quote": "第一笔 65 USDC 已付，余款下周结。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"第一笔 65 USDC 已付，余款下周结。\"}",
+    "ms": 296,
+    "prompt": 205,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T08",
+    "label": "SENT",
+    "quote": "I sent the full fee in two transfers.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"I sent the full fee in two transfers.\"}",
+    "ms": 235,
+    "prompt": 205,
+    "completion": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "T09",
+    "label": "UNCLEAR",
+    "quote": "纪要验收通过，款项月底统一发放。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"纪要验收通过，款项月底统一发放。\"}",
+    "ms": 269,
+    "prompt": 199,
+    "completion": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "T10",
+    "label": "SENT",
+    "quote": "The client has paid you in full for the landing page.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"The client has paid you in full for the landing page.\"}",
+    "ms": 260,
+    "prompt": 201,
+    "completion": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "T11",
+    "label": "SENT",
+    "quote": "字幕费 26.50 美元已经汇出，请查收。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"字幕费 26.50 美元已经汇出，请查收。\"}",
+    "ms": 318,
+    "prompt": 207,
+    "completion": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "T12",
+    "label": "REVIEW",
+    "quote": "The curator is still reviewing your draft. We'll get back to you on Tuesday.",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"The curator is still reviewing your draft. We'll get back to you on Tuesday.\"}",
+    "ms": 301,
+    "prompt": 207,
+    "completion": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "T13",
+    "label": "UNCLEAR",
+    "quote": "这张封面的设计费是今天付吗？",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"这张封面的设计费是今天付吗？\"\n}",
+    "ms": 294,
+    "prompt": 199,
+    "completion": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "T14",
+    "label": "DECLINED",
+    "quote": "We're declining this delivery because the background noise is still audible.",
+    "raw": "{\"label\": \"DECLINED\", \"quote\": \"We're declining this delivery because the background noise is still audible.\"}",
+    "ms": 292,
+    "prompt": 203,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T15",
+    "label": "SENT",
+    "quote": "访谈整理费已经打到你留的账户了。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"访谈整理费已经打到你留的账户了。\"}",
+    "ms": 264,
+    "prompt": 200,
+    "completion": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "T16",
+    "label": "SENT",
+    "quote": "Your tagging fee has been paid. The receipt is in your dashboard.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"Your tagging fee has been paid. The receipt is in your dashboard.\"}",
+    "ms": 301,
+    "prompt": 204,
+    "completion": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "T17",
+    "label": "APPROVED",
+    "quote": "画稿已验收，明早给你转账。",
+    "raw": "{\"label\": \"APPROVED\", \"quote\": \"画稿已验收，明早给你转账。\"}",
+    "ms": 295,
+    "prompt": 199,
+    "completion": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "T18",
+    "label": "SENT",
+    "quote": "We sent you 175 USDC for the examples today.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"We sent you 175 USDC for the examples today.\"}",
+    "ms": 336,
+    "prompt": 203,
+    "completion": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "T19",
+    "label": "UNCLEAR",
+    "quote": "排版费分两次付清了，麻烦核对一下。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"排版费分两次付清了，麻烦核对一下。\"}",
+    "ms": 295,
+    "prompt": 200,
+    "completion": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "T20",
+    "label": "REVIEW",
+    "quote": "Your sketch is awaiting review by the landscape designer.",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"Your sketch is awaiting review by the landscape designer.\"}",
+    "ms": 269,
+    "prompt": 199,
+    "completion": 23,
+    "finish": "stop"
+  },
+  {
+    "id": "T21",
+    "label": "DECLINED",
+    "quote": "甲方明确拒付这单费用",
+    "raw": "{\n  \"label\": \"DECLINED\",\n  \"quote\": \"甲方明确拒付这单费用\"\n}",
+    "ms": 330,
+    "prompt": 203,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T22",
+    "label": "SENT",
+    "quote": "I've paid the tutorial invoice in full.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"I've paid the tutorial invoice in full.\"}",
+    "ms": 303,
+    "prompt": 205,
+    "completion": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "T23",
+    "label": "UNCLEAR",
+    "quote": "这期周报已交给编辑，等她审核完再通知你。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"这期周报已交给编辑，等她审核完再通知你。\"}",
+    "ms": 376,
+    "prompt": 205,
+    "completion": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "T24",
+    "label": "UNCLEAR",
+    "quote": "The index passed our final checks. We'll send your fee tomorrow.",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"The index passed our final checks. We'll send your fee tomorrow.\"}",
+    "ms": 545,
+    "prompt": 203,
+    "completion": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "T25",
+    "label": "SENT",
+    "quote": "房间照片都下载好了，拍摄费已支付。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"房间照片都下载好了，拍摄费已支付。\"}",
+    "ms": 405,
+    "prompt": 200,
+    "completion": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "T26",
+    "label": "UNCLEAR",
+    "quote": "We can't accept this submission. The mockup is for a different model.",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"We can't accept this submission. The mockup is for a different model.\"\n}",
+    "ms": 572,
+    "prompt": 205,
+    "completion": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "T27",
+    "label": "SENT",
+    "quote": "这批录入的报酬已全额转出，请核对。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"这批录入的报酬已全额转出，请核对。\"}",
+    "ms": 270,
+    "prompt": 201,
+    "completion": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "T28",
+    "label": "UNCLEAR",
+    "quote": "Could you confirm whether the badge design fee has reached you?",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"Could you confirm whether the badge design fee has reached you?\"}",
+    "ms": 274,
+    "prompt": 201,
+    "completion": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "T29",
+    "label": "SENT",
+    "quote": "插图款 14500 聪已转给你，谢谢。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"插图款 14500 聪已转给你，谢谢。\"}",
+    "ms": 361,
+    "prompt": 205,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T30",
+    "label": "APPROVED",
+    "quote": "The team signed off on the recording. You'll be paid in the next payout cycle.",
+    "raw": "{\n  \"label\": \"APPROVED\",\n  \"quote\": \"The team signed off on the recording. You'll be paid in the next payout cycle.\"\n}",
+    "ms": 403,
+    "prompt": 207,
+    "completion": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "T31",
+    "label": "SENT",
+    "quote": "今天已把插画尾款转给你，连同定金一共 720 元。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"今天已把插画尾款转给你，连同定金一共 720 元。\"}",
+    "ms": 336,
+    "prompt": 220,
+    "completion": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "T32",
+    "label": "UNCLEAR",
+    "quote": "I told you yesterday that the transfer had cleared. The bank reversed it overnight, and we're trying to find out why.",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"I told you yesterday that the transfer had cleared. The bank reversed it overnight, and we're trying to find out why.\"\n}",
+    "ms": 411,
+    "prompt": 214,
+    "completion": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "T33",
+    "label": "REVIEW",
+    "quote": "老师还在逐张审核",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"老师还在逐张审核\"}",
+    "ms": 206,
+    "prompt": 210,
+    "completion": 18,
+    "finish": "stop"
+  },
+  {
+    "id": "T34",
+    "label": "UNCLEAR",
+    "quote": "We'd planned to pay on Monday, but accounts sent the full glossary fee this afternoon instead.",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"We'd planned to pay on Monday, but accounts sent the full glossary fee this afternoon instead.\"\n}",
+    "ms": 386,
+    "prompt": 209,
+    "completion": 40,
+    "finish": "stop"
+  },
+  {
+    "id": "T35",
+    "label": "SENT",
+    "quote": "昨晚问你要的收款地址已经核对过了。今天的答疑费全额付了，回执稍后补发。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"昨晚问你要的收款地址已经核对过了。今天的答疑费全额付了，回执稍后补发。\"}",
+    "ms": 369,
+    "prompt": 213,
+    "completion": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "T36",
+    "label": "DECLINED",
+    "quote": "The proof failed that check, so we're rejecting the delivery.",
+    "raw": "{\n  \"label\": \"DECLINED\",\n  \"quote\": \"The proof failed that check, so we're rejecting the delivery.\"\n}",
+    "ms": 333,
+    "prompt": 215,
+    "completion": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "T37",
+    "label": "REVIEW",
+    "quote": "测评稿确实验收了，实际要等到周四才打款",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"测评稿确实验收了，实际要等到周四才打款\"}",
+    "ms": 293,
+    "prompt": 215,
+    "completion": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "T38",
+    "label": "UNCLEAR",
+    "quote": "So far we've paid only the first of the three equal installments.",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"So far we've paid only the first of the three equal installments.\"}",
+    "ms": 370,
+    "prompt": 214,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T39",
+    "label": "DECLINED",
+    "quote": "财务确认上周那集已经结清",
+    "raw": "{\"label\": \"DECLINED\", \"quote\": \"财务确认上周那集已经结清\"}",
+    "ms": 246,
+    "prompt": 215,
+    "completion": 23,
+    "finish": "stop"
+  },
+  {
+    "id": "T40",
+    "label": "SENT",
+    "quote": "The first payment went out last week. I've just sent the remaining 20,000 sats, so we're square.",
+    "raw": "{\n  \"label\": \"SENT\",\n  \"quote\": \"The first payment went out last week. I've just sent the remaining 20,000 sats, so we're square.\"\n}",
+    "ms": 481,
+    "prompt": 218,
+    "completion": 48,
+    "finish": "stop"
+  },
+  {
+    "id": "T41",
+    "label": "DECLINED",
+    "quote": "财务先转了款又退回，复核发现导览稿有大段缺失，主办方最终决定拒付",
+    "raw": "{\n  \"label\": \"DECLINED\",\n  \"quote\": \"财务先转了款又退回，复核发现导览稿有大段缺失，主办方最终决定拒付\"\n}",
+    "ms": 467,
+    "prompt": 213,
+    "completion": 45,
+    "finish": "stop"
+  },
+  {
+    "id": "T42",
+    "label": "REVIEW",
+    "quote": "The animation is still under review by the brand team.",
+    "raw": "{\n  \"label\": \"REVIEW\",\n  \"quote\": \"The animation is still under review by the brand team.\"\n}",
+    "ms": 295,
+    "prompt": 212,
+    "completion": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "T43",
+    "label": "SENT",
+    "quote": "校对费 455 元已经付清",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"校对费 455 元已经付清\"}",
+    "ms": 279,
+    "prompt": 214,
+    "completion": 25,
+    "finish": "stop"
+  },
+  {
+    "id": "T44",
+    "label": "UNCLEAR",
+    "quote": "When you wrote “paid in full,” were you referring to this quiz or the previous assignment?",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"When you wrote “paid in full,” were you referring to this quiz or the previous assignment?\"\n}",
+    "ms": 379,
+    "prompt": 208,
+    "completion": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "T45",
+    "label": "APPROVED",
+    "quote": "图标已经验收，等周一财务上班就给你付款",
+    "raw": "{\"label\": \"APPROVED\", \"quote\": \"图标已经验收，等周一财务上班就给你付款\"}",
+    "ms": 267,
+    "prompt": 207,
+    "completion": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "T46",
+    "label": "SENT",
+    "quote": "We've paid for all the scans. The earlier note about holding the fee was from before we received the missing page.",
+    "raw": "{\n  \"label\": \"SENT\",\n  \"quote\": \"We've paid for all the scans. The earlier note about holding the fee was from before we received the missing page.\"\n}",
+    "ms": 411,
+    "prompt": 213,
+    "completion": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "T47",
+    "label": "SENT",
+    "quote": "昨天只付了四分之一，刚才又转了 240 USDC。这单现在已经结清了。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"昨天只付了四分之一，刚才又转了 240 USDC。这单现在已经结清了。\"}",
+    "ms": 379,
+    "prompt": 213,
+    "completion": 37,
+    "finish": "stop"
+  },
+  {
+    "id": "T48",
+    "label": "APPROVED",
+    "quote": "the chef has since approved your existing draft. Expect payment next week.",
+    "raw": "{\n  \"label\": \"APPROVED\",\n  \"quote\": \"the chef has since approved your existing draft. Expect payment next week.\"\n}",
+    "ms": 359,
+    "prompt": 211,
+    "completion": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "T49",
+    "label": "UNCLEAR",
+    "quote": "昨晚发的那笔剪辑费今早被银行撤销了，我还在查原因，暂时没有重新打款。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"昨晚发的那笔剪辑费今早被银行撤销了，我还在查原因，暂时没有重新打款。\"}",
+    "ms": 368,
+    "prompt": 213,
+    "completion": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "T50",
+    "label": "UNCLEAR",
+    "quote": "The payment is now in dispute.",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"The payment is now in dispute.\"\n}",
+    "ms": 276,
+    "prompt": 214,
+    "completion": 27,
+    "finish": "stop"
+  },
+  {
+    "id": "T51",
+    "label": "DECLINED",
+    "quote": "项目组最终拒收了这一批",
+    "raw": "{\n  \"label\": \"DECLINED\",\n  \"quote\": \"项目组最终拒收了这一批\"\n}",
+    "ms": 287,
+    "prompt": 211,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "T52",
+    "label": "SENT",
+    "quote": "The transfer failed on Friday, but we paid the full 84.50 USDC this morning.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"The transfer failed on Friday, but we paid the full 84.50 USDC this morning.\"}",
+    "ms": 343,
+    "prompt": 216,
+    "completion": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "T53",
+    "label": "REVIEW",
+    "quote": "上次已经结过钱的是旧版名片。新版昨天刚交，客户还在审稿。",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"上次已经结过钱的是旧版名片。新版昨天刚交，客户还在审稿。\"}",
+    "ms": 339,
+    "prompt": 209,
+    "completion": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "T54",
+    "label": "SENT",
+    "quote": "She did, and I've just wired the last hundred dollars.",
+    "raw": "{\n  \"label\": \"SENT\",\n  \"quote\": \"She did, and I've just wired the last hundred dollars.\"\n}",
+    "ms": 372,
+    "prompt": 216,
+    "completion": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "T55",
+    "label": "UNCLEAR",
+    "quote": "昨天转的那笔已经冲回，今天换了地址重新支付了全部演示费。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"昨天转的那笔已经冲回，今天换了地址重新支付了全部演示费。\"}",
+    "ms": 389,
+    "prompt": 207,
+    "completion": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "T56",
+    "label": "UNCLEAR",
+    "quote": "The payment confirmation you forwarded is for last month's poster. That's the only invoice I can comment on today.",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"The payment confirmation you forwarded is for last month's poster. That's the only invoice I can comment on today.\"\n}",
+    "ms": 710,
+    "prompt": 212,
+    "completion": 43,
+    "finish": "stop"
+  },
+  {
+    "id": "T57",
+    "label": "REVIEW",
+    "quote": "昨晚还在讨论要不要改，今天主编已经确认通过，稿费会随下批账单一起付。",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"昨晚还在讨论要不要改，今天主编已经确认通过，稿费会随下批账单一起付。\"}",
+    "ms": 663,
+    "prompt": 211,
+    "completion": 35,
+    "finish": "stop"
+  },
+  {
+    "id": "T58",
+    "label": "SENT",
+    "quote": "We sent your full fee yesterday. We're disputing an extra charge on the same invoice and have asked accounting to investigate.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"We sent your full fee yesterday. We're disputing an extra charge on the same invoice and have asked accounting to investigate.\"}",
+    "ms": 579,
+    "prompt": 214,
+    "completion": 38,
+    "finish": "stop"
+  },
+  {
+    "id": "T59",
+    "label": "SENT",
+    "quote": "刚才财务确认这场直播的费用已经转账成功。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"刚才财务确认这场直播的费用已经转账成功。\"}",
+    "ms": 424,
+    "prompt": 211,
+    "completion": 23,
+    "finish": "stop"
+  },
+  {
+    "id": "T60",
+    "label": "REVIEW",
+    "quote": "The reviewer had marked the old guide as complete. Your replacement is back in the review queue, and no decision has been made yet.",
+    "raw": "{\n  \"label\": \"REVIEW\",\n  \"quote\": \"The reviewer had marked the old guide as complete. Your replacement is back in the review queue, and no decision has been made yet.\"\n}",
+    "ms": 640,
+    "prompt": 216,
+    "completion": 46,
+    "finish": "stop"
+  }
+]

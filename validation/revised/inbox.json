@@ -1,0 +1,582 @@
+{
+  "orders": [
+    {
+      "job": "V01",
+      "title": "字幕校时",
+      "unit": "CNY",
+      "due": 8600
+    },
+    {
+      "job": "V02",
+      "title": "Icon cleanup",
+      "unit": "USD",
+      "due": 4350
+    },
+    {
+      "job": "V03",
+      "title": "手绘地图",
+      "unit": "sats",
+      "due": 11900
+    },
+    {
+      "job": "V04",
+      "title": "Audio indexing",
+      "unit": "USDC",
+      "due": 2200
+    },
+    {
+      "job": "V05",
+      "title": "网页配色",
+      "unit": "USDC",
+      "due": 7300
+    },
+    {
+      "job": "V06",
+      "title": "Packing diagram",
+      "unit": "sats",
+      "due": 9800
+    },
+    {
+      "job": "V07",
+      "title": "商品剪影",
+      "unit": "USD",
+      "due": 1025
+    },
+    {
+      "job": "V08",
+      "title": "Copy editing",
+      "unit": "CNY",
+      "due": 27300
+    },
+    {
+      "job": "V09",
+      "title": "古籍录入",
+      "unit": "CNY",
+      "due": 31500
+    },
+    {
+      "job": "V10",
+      "title": "Type samples",
+      "unit": "USDC",
+      "due": 875
+    },
+    {
+      "job": "V11",
+      "title": "配音分轨",
+      "unit": "sats",
+      "due": 18001
+    },
+    {
+      "job": "V12",
+      "title": "Menu illustration",
+      "unit": "USD",
+      "due": 14995
+    },
+    {
+      "job": "V13",
+      "title": "问卷整理",
+      "unit": "USD",
+      "due": 3270
+    },
+    {
+      "job": "V14",
+      "title": "Photo captions",
+      "unit": "sats",
+      "due": 28500
+    },
+    {
+      "job": "V15",
+      "title": "包装小样",
+      "unit": "CNY",
+      "due": 6800
+    },
+    {
+      "job": "V16",
+      "title": "Logo spacing",
+      "unit": "USDC",
+      "due": 3950
+    },
+    {
+      "job": "V17",
+      "title": "海报排版",
+      "unit": "USDC",
+      "due": 1599
+    },
+    {
+      "job": "V18",
+      "title": "Travel glossary",
+      "unit": "CNY",
+      "due": 10700
+    },
+    {
+      "job": "V19",
+      "title": "素材分类",
+      "unit": "sats",
+      "due": 7100
+    },
+    {
+      "job": "V20",
+      "title": "Bird sketches",
+      "unit": "USD",
+      "due": 5800
+    },
+    {
+      "job": "V21",
+      "title": "菜单翻译",
+      "unit": "CNY",
+      "due": 20700
+    },
+    {
+      "job": "V22",
+      "title": "Chart labels",
+      "unit": "USD",
+      "due": 3650
+    },
+    {
+      "job": "V23",
+      "title": "音效标注",
+      "unit": "USDC",
+      "due": 6600
+    },
+    {
+      "job": "V24",
+      "title": "Product mockup",
+      "unit": "sats",
+      "due": 8750
+    },
+    {
+      "job": "V25",
+      "title": "贴纸设计",
+      "unit": "USD",
+      "due": 11750
+    },
+    {
+      "job": "V26",
+      "title": "Map legend",
+      "unit": "CNY",
+      "due": 6300
+    },
+    {
+      "job": "V27",
+      "title": "视频转码",
+      "unit": "sats",
+      "due": 8200
+    },
+    {
+      "job": "V28",
+      "title": "Survey translation",
+      "unit": "USDC",
+      "due": 4900
+    },
+    {
+      "job": "V29",
+      "title": "课件校对",
+      "unit": "CNY",
+      "due": 44000
+    },
+    {
+      "job": "V30",
+      "title": "Sticker vectors",
+      "unit": "USD",
+      "due": 9600
+    },
+    {
+      "job": "V31",
+      "title": "语料脱敏",
+      "unit": "USDC",
+      "due": 2850
+    },
+    {
+      "job": "V32",
+      "title": "Caption layout",
+      "unit": "sats",
+      "due": 14800
+    },
+    {
+      "job": "V33",
+      "title": "表情绘制",
+      "unit": "USD",
+      "due": 5680
+    },
+    {
+      "job": "V34",
+      "title": "Pattern tracing",
+      "unit": "CNY",
+      "due": 10500
+    },
+    {
+      "job": "V35",
+      "title": "字体补字",
+      "unit": "USDC",
+      "due": 11200
+    },
+    {
+      "job": "V36",
+      "title": "Recipe tags",
+      "unit": "sats",
+      "due": 30100
+    },
+    {
+      "job": "V37",
+      "title": "展板美化",
+      "unit": "sats",
+      "due": 4700
+    },
+    {
+      "job": "V38",
+      "title": "Catalog sorting",
+      "unit": "USD",
+      "due": 12900
+    },
+    {
+      "job": "V39",
+      "title": "插图描边",
+      "unit": "USDC",
+      "due": 3550
+    },
+    {
+      "job": "V40",
+      "title": "Footnote checks",
+      "unit": "CNY",
+      "due": 18600
+    },
+    {
+      "job": "V41",
+      "title": "数据清洗",
+      "unit": "CNY",
+      "due": 33000
+    },
+    {
+      "job": "V42",
+      "title": "Triangle meshes",
+      "unit": "sats",
+      "due": 13300
+    },
+    {
+      "job": "V43",
+      "title": "缩略图裁切",
+      "unit": "USD",
+      "due": 6800
+    },
+    {
+      "job": "V44",
+      "title": "Newsletter headers",
+      "unit": "USDC",
+      "due": 7700
+    },
+    {
+      "job": "V45",
+      "title": "卡片配图",
+      "unit": "sats",
+      "due": 15900
+    },
+    {
+      "job": "V46",
+      "title": "Scan restoration",
+      "unit": "CNY",
+      "due": 25700
+    },
+    {
+      "job": "V47",
+      "title": "布料纹样",
+      "unit": "USDC",
+      "due": 8000
+    },
+    {
+      "job": "V48",
+      "title": "Slide proofreading",
+      "unit": "USD",
+      "due": 7100
+    }
+  ],
+  "messages": [
+    {
+      "id": "N01",
+      "job": "V01",
+      "at": "2026-11-10T10:00:00+08:00",
+      "text": "已将本单的 86 元转出，辛苦了。"
+    },
+    {
+      "id": "N02",
+      "job": "V02",
+      "at": "2026-11-10T11:07:00+08:00",
+      "text": "The icons passed our final check this morning."
+    },
+    {
+      "id": "N03",
+      "job": "V03",
+      "at": "2026-11-10T12:14:00+08:00",
+      "text": "地图已经交到编辑处，等他们给审稿意见。"
+    },
+    {
+      "id": "N04",
+      "job": "V04",
+      "at": "2026-11-10T13:21:00+08:00",
+      "text": "We rejected this delivery because the time codes drift."
+    },
+    {
+      "id": "N05",
+      "job": "V05",
+      "at": "2026-11-10T14:28:00+08:00",
+      "text": "这次的款也打过来了吗？"
+    },
+    {
+      "id": "N06",
+      "job": "V06",
+      "at": "2026-11-10T15:35:00+08:00",
+      "text": "I've sent the entire fee for the packing diagram."
+    },
+    {
+      "id": "N07",
+      "job": "V07",
+      "at": "2026-11-11T10:42:00+08:00",
+      "text": "尾款刚从我们这边划走了。"
+    },
+    {
+      "id": "N08",
+      "job": "V08",
+      "at": "2026-11-11T11:49:00+08:00",
+      "text": "The revised copy is in the review queue."
+    },
+    {
+      "id": "N09",
+      "job": "V09",
+      "at": "2026-11-11T12:56:00+08:00",
+      "text": "错字超过约定上限，这单不予结算。"
+    },
+    {
+      "id": "N10",
+      "job": "V10",
+      "at": "2026-11-11T13:03:00+08:00",
+      "text": "Your type samples have been accepted."
+    },
+    {
+      "id": "N11",
+      "job": "V11",
+      "at": "2026-11-11T14:10:00+08:00",
+      "text": "本次分轨费已经发送，请查收。"
+    },
+    {
+      "id": "N12",
+      "job": "V12",
+      "at": "2026-11-11T15:17:00+08:00",
+      "text": "Payment for the menu illustrations went out at noon."
+    },
+    {
+      "id": "N13",
+      "job": "V13",
+      "at": "2026-11-12T10:24:00+08:00",
+      "text": "整理稿已验收，财务周三付款。"
+    },
+    {
+      "id": "N14",
+      "job": "V14",
+      "at": "2026-11-12T11:31:00+08:00",
+      "text": "We just paid the captioning fee in full."
+    },
+    {
+      "id": "N15",
+      "job": "V15",
+      "at": "2026-11-12T12:38:00+08:00",
+      "text": "小样收到，正在核对印刷规格。"
+    },
+    {
+      "id": "N16",
+      "job": "V16",
+      "at": "2026-11-12T13:45:00+08:00",
+      "text": "We're declining the logo submission and closing the job."
+    },
+    {
+      "id": "N17",
+      "job": "V17",
+      "at": "2026-11-12T14:52:00+08:00",
+      "text": "刚付清海报排版的费用。"
+    },
+    {
+      "id": "N18",
+      "job": "V18",
+      "at": "2026-11-12T15:59:00+08:00",
+      "text": "Could you check whether the glossary payment went through?"
+    },
+    {
+      "id": "N19",
+      "job": "V19",
+      "at": "2026-11-13T10:06:00+08:00",
+      "text": "分类结果已通过复核。"
+    },
+    {
+      "id": "N20",
+      "job": "V20",
+      "at": "2026-11-13T11:13:00+08:00",
+      "text": "We've transferred the agreed amount for the sketches."
+    },
+    {
+      "id": "N21",
+      "job": "V21",
+      "at": "2026-11-13T12:20:00+08:00",
+      "text": "翻译费已经汇出。"
+    },
+    {
+      "id": "N22",
+      "job": "V22",
+      "at": "2026-11-13T13:27:00+08:00",
+      "text": "The chart labels are with the QA team for review."
+    },
+    {
+      "id": "N23",
+      "job": "V23",
+      "at": "2026-11-13T14:34:00+08:00",
+      "text": "此批标注未达到要求，判定不合格。"
+    },
+    {
+      "id": "N24",
+      "job": "V24",
+      "at": "2026-11-13T15:41:00+08:00",
+      "text": "The mockup fee has been sent to you."
+    },
+    {
+      "id": "N25",
+      "job": "V25",
+      "at": "2026-11-14T10:48:00+08:00",
+      "text": "上次那套已经付款了。这套还在审核，请再等等。"
+    },
+    {
+      "id": "N26",
+      "job": "V26",
+      "at": "2026-11-14T11:55:00+08:00",
+      "text": "Ignore the old note saying “payment sent.” We approved this legend but haven't paid for it yet."
+    },
+    {
+      "id": "N27",
+      "job": "V27",
+      "at": "2026-11-14T12:02:00+08:00",
+      "text": "更正一下，刚才说的明天再付有误，这笔已经转出了。"
+    },
+    {
+      "id": "N28",
+      "job": "V28",
+      "at": "2026-11-14T13:09:00+08:00",
+      "text": "I take back my earlier payment confirmation. The transfer was canceled."
+    },
+    {
+      "id": "N29",
+      "job": "V29",
+      "at": "2026-11-14T14:16:00+08:00",
+      "text": "已付第一期 220 元，余款下周再付。"
+    },
+    {
+      "id": "N30",
+      "job": "V30",
+      "at": "2026-11-14T15:23:00+08:00",
+      "text": "Both installments have now been sent, $40 yesterday and the remaining $56 today."
+    },
+    {
+      "id": "N31",
+      "job": "V31",
+      "at": "2026-11-15T10:30:00+08:00",
+      "text": "不是还在等验收，验收已经通过了，款还没转。"
+    },
+    {
+      "id": "N32",
+      "job": "V32",
+      "at": "2026-11-15T11:37:00+08:00",
+      "text": "We won't be paying for the layout. The previous approval was issued in error."
+    },
+    {
+      "id": "N33",
+      "job": "V33",
+      "at": "2026-11-15T12:44:00+08:00",
+      "text": "上封邮件里的“已汇款”是旧项目的记录。"
+    },
+    {
+      "id": "N34",
+      "job": "V34",
+      "at": "2026-11-15T13:51:00+08:00",
+      "text": "The tracing fee was sent. The second email was a duplicate receipt for the same transfer."
+    },
+    {
+      "id": "N35",
+      "job": "V35",
+      "at": "2026-11-15T14:58:00+08:00",
+      "text": "补字费已付，银行那边显示转出成功。"
+    },
+    {
+      "id": "N36",
+      "job": "V36",
+      "at": "2026-11-15T15:05:00+08:00",
+      "text": "If you saw “approved” in the draft, please disregard it. Review is still underway."
+    },
+    {
+      "id": "N37",
+      "job": "V37",
+      "at": "2026-11-16T10:12:00+08:00",
+      "text": "原定今天转账，后来改为下周一支付。"
+    },
+    {
+      "id": "N38",
+      "job": "V38",
+      "at": "2026-11-16T11:19:00+08:00",
+      "text": "The funds left our account this morning, despite the earlier delay."
+    },
+    {
+      "id": "N39",
+      "job": "V39",
+      "at": "2026-11-16T12:26:00+08:00",
+      "text": "上次退回的那笔已经重新汇出，本次转账成功。"
+    },
+    {
+      "id": "N40",
+      "job": "V40",
+      "at": "2026-11-16T13:33:00+08:00",
+      "text": "Our last payment covered the bibliography only. We decline to pay for these footnotes."
+    },
+    {
+      "id": "N41",
+      "job": "V41",
+      "at": "2026-11-16T14:40:00+08:00",
+      "text": "我撤回刚才那句“已经付清”，请先别记账，还得查一下。"
+    },
+    {
+      "id": "N42",
+      "job": "V42",
+      "at": "2026-11-16T15:47:00+08:00",
+      "text": "The payment isn't scheduled for tomorrow anymore. I sent it just now."
+    },
+    {
+      "id": "N43",
+      "job": "V43",
+      "at": "2026-11-17T10:54:00+08:00",
+      "text": "缩略图只提交了审核，通知里写的“已付款”是模板示例。"
+    },
+    {
+      "id": "N44",
+      "job": "V44",
+      "at": "2026-11-17T11:01:00+08:00",
+      "text": "We paid for the headers in one transfer, not two."
+    },
+    {
+      "id": "N45",
+      "job": "V45",
+      "at": "2026-11-17T12:08:00+08:00",
+      "text": "上一版没通过，这一版已经验收。等到周五再付。"
+    },
+    {
+      "id": "N46",
+      "job": "V46",
+      "at": "2026-11-17T13:15:00+08:00",
+      "text": "The remittance was reversed. Please disregard our earlier “paid” message."
+    },
+    {
+      "id": "N47",
+      "job": "V47",
+      "at": "2026-11-17T14:22:00+08:00",
+      "text": "两笔各 40 USDC 都已汇出，其中后一笔的回执重复发了一次。"
+    },
+    {
+      "id": "N48",
+      "job": "V48",
+      "at": "2026-11-17T15:29:00+08:00",
+      "text": "We turned down the first draft, but the replacement passed and we've now paid for it."
+    }
+  ]
+}

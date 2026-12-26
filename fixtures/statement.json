@@ -1,0 +1,15 @@
+[
+  {"ref":"BANK-01","job":"J02","unit":"USD","amount":4500,"status":"CREDIT"},
+  {"ref":"BANK-01","job":"J02","unit":"USD","amount":4500,"status":"CREDIT"},
+  {"ref":"BANK-02","job":"J04","unit":"USD","amount":1800,"status":"CREDIT"},
+  {"ref":"BANK-03","job":"J05","unit":"CNY","amount":9900,"status":"CREDIT"},
+  {"ref":"BANK-04","job":"J05","unit":"CNY","amount":20000,"status":"CREDIT"},
+  {"ref":"BANK-05","job":"J08","unit":"USD","amount":7300,"status":"CREDIT"},
+  {"ref":"TEST-06","job":"J09","unit":"sats","amount":2000,"status":"CREDIT"},
+  {"ref":"BANK-07","job":"J11","unit":"CNY","amount":16000,"status":"CREDIT"},
+  {"ref":"BANK-07","job":"J12","unit":"CNY","amount":16000,"status":"CREDIT"},
+  {"ref":"TEST-08","job":"J13","unit":"sats","amount":900,"status":"REVERSED"},
+  {"ref":"BANK-09","job":"J14","unit":"USD","amount":10000,"status":"CREDIT"},
+  {"ref":"TEST-10","job":"J15","unit":"USDC","amount":750,"status":"CREDIT"},
+  {"ref":"BANK-11","job":"J16","unit":"CNY","amount":8800,"status":"PENDING"}
+]

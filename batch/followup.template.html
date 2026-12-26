@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>回款跟进表 · Receipt Desk</title>
+<style>
+:root{font:16px/1.6 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",sans-serif;color:#173235;background:#f2f6f4;font-variant-numeric:tabular-nums;--ink:#074b43;--muted:#526c6c;--line:#dbe5e1}
+*{box-sizing:border-box}body,p,h1,h2,h3,blockquote,dl,dd{margin:0}button,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,input,textarea,select{background:white;border:1px solid #afc3bd;border-radius:8px;font-size:14px;min-height:42px;padding:8px 12px}
+button{font-weight:600;cursor:pointer}button:hover:enabled{border-color:#007666;background:#ecf9f3}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1694bd;outline-offset:3px}main{width:min(1100px,94%);margin:auto;padding:22px 0 34px}
+header,.bar,.tagrow,.paging,.task,.note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;font-size:14px;color:var(--muted)}header b{color:var(--ink);font-size:20px;letter-spacing:-.6px}
+.hero{background:#083f3c;color:white;padding:24px 30px;border-radius:16px}.hero p{font-size:14px;color:#cfede4}.hero button{background:#aeeacb;color:#043e35;border:none;padding:12px 18px}
+h1{font-size:27px;letter-spacing:-.6px}h2{font-size:22px;line-height:1.4;margin:12px 0 18px;overflow-wrap:anywhere}h3,label{display:block;font-size:14px;font-weight:650}
+.bar{margin:18px 0 14px;font-size:14px}.filter{display:flex;gap:8px;flex:1;align-items:center}.filter input{flex:1;max-width:320px}.filter select{min-width:120px}
+.layout{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);align-items:start;gap:18px}
+aside,article{background:white;border:1px solid var(--line);border-radius:14px;min-width:0}aside{padding:9px}article{padding:24px}
+#items{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}.tagrow{overflow-wrap:anywhere}.job{display:block;text-align:left;border:1px solid transparent;padding:12px;width:100%;min-width:0}
+.job[aria-current=true]{background:#e4f6ed;border-color:#72b69e}.job b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
+small,.tagrow,.paging,#count,#hint,.empty{color:var(--muted);font-size:13px}.paging{border-top:1px solid var(--line);padding:12px 4px 3px;margin-top:8px}
+.badge{background:#e3f3ed;color:#115d4b;padding:3px 10px;border-radius:16px;font-weight:600}.badge[data-state=REVIEW]{background:#fff0d7;color:#844c03}
+dl{display:grid;grid-template-columns:repeat(3,1fr);background:#f4f7f6;padding:15px;border-radius:10px;gap:12px;margin-bottom:8px}
+dt{color:var(--muted);font-size:13px}dd{font-weight:650;font-size:17px;overflow-wrap:anywhere}
+#refs,#info{display:block;overflow-wrap:anywhere;unicode-bidi:plaintext}blockquote{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;font-size:16px;padding:4px 0}
+section{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+#reason{margin:4px 0 10px;font-size:15px}#action{background:#eaf7f1;color:var(--ink);padding:10px 14px;border-left:3px solid #259377;font-size:15px}
+textarea{resize:vertical;width:100%;margin:7px 0;min-height:74px}#mark{background:var(--ink);border:0;color:#fff;padding-inline:18px}#mark:hover{background:#096255}
+.empty{text-align:center;padding:28px 12px}#feedback{min-height:1.65em;color:var(--ink);font-size:14px;padding-top:9px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+main{padding:12px 0 22px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.hero,article{padding:16px}header{padding:0 3px 12px;gap:4px}header b{font-size:18px}
+.hero button{width:100%}h1{font-size:23px}h2{font-size:19px;margin-bottom:12px}.filter{flex-basis:100%}.filter input{max-width:none;width:0}.bar{gap:7px;margin:12px 0 8px}
+#items{max-height:145px;overflow-y:auto;overscroll-behavior:auto}.job{padding:8px 10px}.job b{margin:1px 0}.paging{padding-top:6px;margin-top:6px}
+dl{grid-template-columns:1fr;padding:9px 12px;gap:4px}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}dd{font-size:15px;text-align:right}
+.note button{width:100%}.tagrow{gap:6px}.note{gap:8px}.note small{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Receipt Desk</b><span id="source"></span></header>
+<div class="hero task"><div><h1>回款跟进表</h1><p>虚构样例 · 只记录跟进进度，不发消息，不确认收款。</p></div>
+<button type="button" id="download">导出全部 CSV ↓</button></div>
+<div class="bar">
+<div class="filter">
+<select autocomplete="off" id="filter" aria-label="按跟进进度筛选">
+<option value="todo">待办</option><option value="open">全部未跟进</option><option value="done">已跟进</option><option value="all">全部订单</option>
+</select>
+<input autocomplete="off" type="search" id="query" aria-label="搜索订单、标题或流水号" placeholder="订单、标题或流水号">
+</div>
+<span id="count" aria-live="polite"></span>
+</div>
+<div class="layout">
+<aside aria-label="订单列表">
+<div id="items"></div>
+<div class="paging"><button id="prev" type="button">上一页</button><span id="page"></span><button id="next" type="button">下一页</button></div>
+</aside>
+<article>
+<div id="empty" class="empty" hidden><h2>本次筛选没有订单</h2><button id="reset" type="button">查看全部订单</button></div>
+<div id="detail">
+<div class="tagrow"><span id="job"></span><span class="badge" id="state"></span></div>
+<h2 id="title"></h2>
+<dl>
+<div><dt>约定金额</dt><dd id="due"></dd></div>
+<div><dt>同币有效凭据</dt><dd id="evidence"></dd></div>
+<div><dt>规则相符额</dt><dd id="matched"></dd></div>
+</dl>
+<small id="refs"></small>
+<small>相符额为零表示本次未匹配。所有金额均为模拟数据，不能据此认定到账或未到账。</small>
+<section><h3 id="signal"></h3><blockquote id="text"></blockquote><small id="info"></small></section>
+<section><h3>原始核对结果</h3><p id="reason"></p><p id="action"></p></section>
+<section>
+<label for="notes">跟进备注</label>
+<textarea autocomplete="off" id="notes" rows="2" maxlength="500" placeholder="例如，周五再向付款方确认所属订单。请勿输入隐私信息。"></textarea>
+<div class="note"><small id="hint">仅在本页保留，刷新或关闭前请导出。</small><button id="mark" type="button">标为已跟进</button></div>
+</section>
+</div>
+</article>
+</div>
+<p id="feedback" role="status"></p>
+<small>待办包括尚未跟进的待复核和待跟进订单。标记进度不改变原始分类、金额或流水。导出始终包含全部订单。</small>
+<noscript>需启用本地脚本，或直接打开同目录下的 followup.csv。</noscript>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {columns,rows} = JSON.parse(el("data").textContent);
+const states = {REVIEW:"待复核",WAIT:"待跟进",CLOSED:"已关闭",MATCH:"金额相符"};
+const labels = {REVIEW:"评审中",APPROVED:"已验收",SENT:"声称已付",DECLINED:"未通过",UNCLEAR:"不确定"};
+const done = new Set();
+const size = 6;
+let current, visible, page = 0;
+const pending = r => !done.has(r.job) && (r.state === "REVIEW" || r.state === "WAIT");
+const filters = {todo:pending,open:r=>!done.has(r.job),done:r=>done.has(r.job),all:()=>true};
+function select(row) {
+  current = row;
+  el("detail").hidden = !row;
+  el("empty").hidden = !!row;
+  for (const button of el("items").children)
+    button.setAttribute("aria-current", String(button.dataset.job === row?.job));
+  if (!row) return;
+  for (const key of ["job","title","text","reason","action"]) el(key).textContent = row[key];
+  for (const key of ["due","evidence","matched"]) el(key).textContent = row[key] + " " + row.unit;
+  el("state").textContent = states[row.state];
+  el("state").dataset.state = row.state;
+  el("refs").textContent = "流水号　" + (row.refs || "未见对应流水");
+  el("signal").textContent = "最新通知 · " + labels[row.signal];
+  el("info").textContent = row.message + "　" + row.at;
+  el("notes").value = row.notes;
+  el("mark").textContent = done.has(row.job) ? "撤销已跟进" : "标为已跟进";
+}
+function list(preferred) {
+  const query = el("query").value.toLowerCase().trim();
+  const match = filters[el("filter").value];
+  visible = rows.filter(r=>match(r) && [r.job,r.title,r.refs].some(s=>s.toLowerCase().includes(query)));
+  const pages = Math.ceil(visible.length / size);
+  page = Math.max(0, Math.min(page, pages - 1));
+  const slice = visible.slice(page*size,(page+1)*size);
+  const items = el("items");
+  items.replaceChildren();
+  for (const row of slice) {
+    const button = document.createElement("button"), line = document.createElement("span"), title = document.createElement("b");
+    button.className = "job";
+    button.type = "button";
+    button.dataset.job = row.job;
+    line.className = "tagrow";
+    line.textContent = row.job + "　" + states[row.state] + (done.has(row.job) ? " · 已跟进" : "");
+    title.textContent = row.title;
+    button.append(line,title);
+    button.onclick = () => select(row);
+    items.append(button);
+  }
+  items.scrollTop = 0;
+  el("prev").disabled = page === 0;
+  el("next").disabled = page + 1 >= pages;
+  el("page").textContent = pages ? (page+1) + " / " + pages : "无结果";
+  el("count").textContent = "筛选 " + visible.length + " / " + rows.length + " 单　已跟进 " + done.size + " 单";
+  select(slice.includes(preferred) ? preferred : slice[0]);
+}
+function csvCell(value) {
+  const safe = /^[\s\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]/u.test(value) ? "'" + value : value;
+  return '"' + safe.replaceAll('"','""') + '"';
+}
+function exportCSV() {
+  const lines = [[...columns,"followed_up"]];
+  for (const r of rows) lines.push([...columns.map(k=>r[k]),done.has(r.job) ? "yes" : "no"]);
+  return "\ufeff" + lines.map(line=>line.map(csvCell).join(",")).join("\r\n") + "\r\n";
+}
+el("notes").oninput = () => {
+  current.notes = el("notes").value;
+  el("feedback").textContent = "备注已留在本页，请导出保存。";
+};
+el("mark").onclick = () => {
+  const id = current.job;
+  const wasDone = done.has(id);
+  if (wasDone) done.delete(id); else done.add(id);
+  el("feedback").textContent = id + (wasDone ? " 已撤销跟进标记。" : " 已标记，可在「已跟进」中撤销。");
+  const index = visible.indexOf(current);
+  list(filters[el("filter").value](current) ? current : visible[index+1] || visible[index-1]);
+};
+el("prev").onclick = () => { page--; list(); };
+el("next").onclick = () => { page++; list(); };
+el("filter").onchange = el("query").oninput = () => { page = 0; list(); };
+el("reset").onclick = () => { el("query").value = ""; el("filter").value = "all"; page = 0; list(); };
+el("download").onclick = () => {
+  const url = URL.createObjectURL(new Blob([exportCSV()],{type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "followup-reviewed.csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  el("feedback").textContent = "已请求导出全部 " + rows.length + " 单。请确认下载成功后再离开。";
+};
+el("source").textContent = rows[0].source === "manual" ? "人工标签 · 未运行模型" : "本地 Spark V2 · 通知分类";
+const first = rows.find(row => row.job === location.hash.slice(1));
+if (first || !rows.some(pending)) el("filter").value = "all";
+if (first) page = Math.floor(rows.indexOf(first) / size);
+list(first);
+</script>
+</body>
+</html>

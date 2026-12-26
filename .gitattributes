@@ -1,0 +1,10 @@
+# Preserve exact input, output and executor bytes for the signed-off run hashes.
+*.json -text
+*.mjs -text
+*.py -text
+*.xlsx binary
+*.png binary
+*.md -text
+*.html -text
+*.css -text
+*.js -text

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>七笔复核 · Receipt Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075b55'/%3E%3Cpath d='M9 16l5 5 10-11' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>__STYLE__</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#07564e"/><path d="M10 8.5h16v19l-4-2-4 2-4-2-4 2Z" fill="none" stroke="white" stroke-width="1.75" stroke-linejoin="round"/><path d="M14 13h8m-8 4h4" stroke="white" stroke-linecap="round" stroke-width="1.7"/><circle cx="25.5" cy="23.5" r="7.5" fill="#aeeacb" stroke="#07564e" stroke-width="1.25"/><path d="m22 23.5 2.25 2.25 4.6-5" fill="none" stroke="#07564e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Receipt Desk</div>
+  <nav aria-label="参赛作品"><a href="../studio/index.html" rel="noopener noreferrer">回款工作台 →</a><a href="../validation/report.html" rel="noopener noreferrer">完整报告 →</a></nav>
+  <button id="export" class="btn" disabled title="提交判断后可导出已复核记录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出复核 CSV</button>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div><h1>这笔钱，算这单的吗？</h1><p>金额都对得上，为什么还要复核？读完通知和流水，先做判断，再看预设依据。</p></div>
+    <div class="count"><span>已复核</span> <strong id="done">0</strong><span> / 7 笔</span></div>
+  </div>
+  <nav id="steps" aria-label="逐笔切换"></nav>
+  <div id="stepsNote" aria-live="polite" class="sr"></div>
+  <div id="workspace" tabindex="-1">
+    <div class="grid" id="grid">
+      <article class="paper" id="evidence" aria-labelledby="job"></article>
+      <section class="card" id="decision" aria-labelledby="choiceTitle" tabindex="-1"></section>
+    </div>
+    <section id="summary" class="card" hidden aria-labelledby="summaryTitle" tabindex="-1"></section>
+  </div>
+  <div class="footbar">
+    <div class="origin"><b>60 单封存测试 · 虚构数据</b><span>仅本页保存判断，离开前请导出。不会修改实测或账本。</span></div>
+    <button class="link" id="showSummary" hidden>查看汇总 →</button>
+    <button class="link" id="copyCSV" disabled>复制 CSV</button>
+    <button class="link" id="restart" disabled>重新开始</button>
+  </div>
+  <details class="method"><summary>这七笔是怎么挑出来的？</summary>
+    <p>从 60 笔的 V2 实测结果里，只取转为人工复核的订单。查看同一任务的全部流水，要求流水号没有跨单或内容冲突、每条都为同币种入账、完全重复的记录只计一次，且合计正好等于应收。筛选不读取预设答案。</p>
+    <p>Spark 在本地只判断通知类别。程序保留完整通知，再检查流水和文字冲突。建议复核相符要求本次已付款的明确陈述、有效凭据和无未解决的争议。遇到旧消息、更正或提问时，按当前任务的最新有效信息判断。</p>
+    <p>每笔提交后才在页面显示该笔预设。答案来自事先标注的虚构样例，未经过独立人工复标。离线文件含答案，适合自查，不作为受监考的测验。浏览器仅在内存中保留本次决定，请在刷新或离开前导出。</p>
+  </details>
+</main>
+<dialog id="reset" aria-labelledby="resetTitle"><h2 id="resetTitle">重新开始复核？</h2><p>这会清空当前页面的选择和备注。若想保留本轮结果，请先取消并导出 CSV。</p><div class="buttons"><button id="cancel" class="btn">取消</button><button id="resetConfirm" class="btn solid">清空本轮</button></div></dialog>
+<dialog id="copyPanel" aria-labelledby="copyTitle">
+  <h2 id="copyTitle">复制当前复核结果</h2>
+  <label>选择下方文本，按 Ctrl+C 或长按复制。<textarea id="csvText" readonly rows="6"></textarea></label>
+  <div class="buttons"><button id="closeCopy" class="btn solid">完成</button></div>
+</dialog>
+<div role="status" class="toast" id="toast" hidden></div>
+<noscript>请开启 JavaScript 完成本地复核。页面不需要联网或下载模型。</noscript>
+<script type="application/json" id="cases">__CASES__</script>
+<script type="application/json" id="feedback">__FEEDBACK__</script>
+<script id="app">__APP__</script>
+</body>
+</html>

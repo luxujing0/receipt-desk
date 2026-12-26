@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "script": "reconcile.py",
+  "operations": {
+    "compare": {
+      "description": "Check payment notices against independent synthetic statement rows. Write only a review queue and a workbook.",
+      "function": "deliver",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "inbox": {"const": "inbox.json"},
+          "statement": {"const": "statement.json"},
+          "signals": {"const": "signals.json"},
+          "book": {"const": "receipt-desk.xlsx"},
+          "report": {"const": "queue.json"}
+        },
+        "required": ["inbox", "statement", "signals", "book", "report"]
+      },
+      "reads": ["inbox", "statement", "signals"],
+      "writes": ["book", "report"],
+      "args": [
+        {"parameter":"inbox", "read":"json"},
+        {"parameter":"statement", "read":"json"},
+        {"parameter":"signals", "read":"json"},
+        {"parameter":"book"}
+      ],
+      "result_file": "report",
+      "summary_fields": ["message_count","source_count","duplicates","totals"]
+    }
+  }
+}

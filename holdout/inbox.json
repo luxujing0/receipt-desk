@@ -1,0 +1,726 @@
+{
+  "orders": [
+    {
+      "job": "H01",
+      "title": "海报修图",
+      "unit": "CNY",
+      "due": 16800
+    },
+    {
+      "job": "H02",
+      "title": "Trail map",
+      "unit": "USD",
+      "due": 7350
+    },
+    {
+      "job": "H03",
+      "title": "音频切片",
+      "unit": "sats",
+      "due": 8600
+    },
+    {
+      "job": "H04",
+      "title": "Shop icons",
+      "unit": "USDC",
+      "due": 4200
+    },
+    {
+      "job": "H05",
+      "title": "菜单英译",
+      "unit": "CNY",
+      "due": 23000
+    },
+    {
+      "job": "H06",
+      "title": "Podcast notes",
+      "unit": "USD",
+      "due": 5500
+    },
+    {
+      "job": "H07",
+      "title": "测试网文档",
+      "unit": "USDC",
+      "due": 12500
+    },
+    {
+      "job": "H08",
+      "title": "Photo captions",
+      "unit": "sats",
+      "due": 3200
+    },
+    {
+      "job": "H09",
+      "title": "会议速记",
+      "unit": "CNY",
+      "due": 48000
+    },
+    {
+      "job": "H10",
+      "title": "Website copy",
+      "unit": "USD",
+      "due": 9500
+    },
+    {
+      "job": "H11",
+      "title": "字幕校准",
+      "unit": "USD",
+      "due": 2650
+    },
+    {
+      "job": "H12",
+      "title": "Museum labels",
+      "unit": "CNY",
+      "due": 36000
+    },
+    {
+      "job": "H13",
+      "title": "封面设计",
+      "unit": "USDC",
+      "due": 8800
+    },
+    {
+      "job": "H14",
+      "title": "Audio cleanup",
+      "unit": "sats",
+      "due": 9600
+    },
+    {
+      "job": "H15",
+      "title": "访谈整理",
+      "unit": "CNY",
+      "due": 31500
+    },
+    {
+      "job": "H16",
+      "title": "Catalog tags",
+      "unit": "USD",
+      "due": 1825
+    },
+    {
+      "job": "H17",
+      "title": "表情包绘制",
+      "unit": "sats",
+      "due": 18000
+    },
+    {
+      "job": "H18",
+      "title": "API examples",
+      "unit": "USDC",
+      "due": 17500
+    },
+    {
+      "job": "H19",
+      "title": "课件排版",
+      "unit": "CNY",
+      "due": 29800
+    },
+    {
+      "job": "H20",
+      "title": "Garden sketch",
+      "unit": "USD",
+      "due": 11500
+    },
+    {
+      "job": "H21",
+      "title": "短片配音",
+      "unit": "CNY",
+      "due": 66000
+    },
+    {
+      "job": "H22",
+      "title": "Wallet tutorial",
+      "unit": "sats",
+      "due": 22500
+    },
+    {
+      "job": "H23",
+      "title": "社区周报",
+      "unit": "USDC",
+      "due": 5000
+    },
+    {
+      "job": "H24",
+      "title": "Book index",
+      "unit": "USD",
+      "due": 6400
+    },
+    {
+      "job": "H25",
+      "title": "民宿摄影",
+      "unit": "CNY",
+      "due": 89000
+    },
+    {
+      "job": "H26",
+      "title": "Product mockup",
+      "unit": "USDC",
+      "due": 7000
+    },
+    {
+      "job": "H27",
+      "title": "数据录入",
+      "unit": "USD",
+      "due": 3975
+    },
+    {
+      "job": "H28",
+      "title": "Conference badge",
+      "unit": "CNY",
+      "due": 12000
+    },
+    {
+      "job": "H29",
+      "title": "节点插图",
+      "unit": "sats",
+      "due": 14500
+    },
+    {
+      "job": "H30",
+      "title": "App walkthrough",
+      "unit": "USDC",
+      "due": 9200
+    },
+    {
+      "job": "H31",
+      "title": "课程插画",
+      "unit": "CNY",
+      "due": 72000
+    },
+    {
+      "job": "H32",
+      "title": "Field recording",
+      "unit": "USD",
+      "due": 8250
+    },
+    {
+      "job": "H33",
+      "title": "旧照修复",
+      "unit": "CNY",
+      "due": 36500
+    },
+    {
+      "job": "H34",
+      "title": "Contract glossary",
+      "unit": "USDC",
+      "due": 15200
+    },
+    {
+      "job": "H35",
+      "title": "社群答疑",
+      "unit": "sats",
+      "due": 12800
+    },
+    {
+      "job": "H36",
+      "title": "Tea packaging",
+      "unit": "CNY",
+      "due": 54000
+    },
+    {
+      "job": "H37",
+      "title": "产品测评",
+      "unit": "USD",
+      "due": 4800
+    },
+    {
+      "job": "H38",
+      "title": "Release notes",
+      "unit": "USDC",
+      "due": 9900
+    },
+    {
+      "job": "H39",
+      "title": "短剧听写",
+      "unit": "CNY",
+      "due": 21000
+    },
+    {
+      "job": "H40",
+      "title": "Lightning FAQ",
+      "unit": "sats",
+      "due": 34000
+    },
+    {
+      "job": "H41",
+      "title": "展览导览",
+      "unit": "USD",
+      "due": 9000
+    },
+    {
+      "job": "H42",
+      "title": "Logo animation",
+      "unit": "USDC",
+      "due": 20000
+    },
+    {
+      "job": "H43",
+      "title": "手册校对",
+      "unit": "CNY",
+      "due": 45500
+    },
+    {
+      "job": "H44",
+      "title": "Course quiz",
+      "unit": "USD",
+      "due": 3700
+    },
+    {
+      "job": "H45",
+      "title": "开源项目图标",
+      "unit": "sats",
+      "due": 42000
+    },
+    {
+      "job": "H46",
+      "title": "Archive scan",
+      "unit": "CNY",
+      "due": 61000
+    },
+    {
+      "job": "H47",
+      "title": "游戏本地化",
+      "unit": "USDC",
+      "due": 32000
+    },
+    {
+      "job": "H48",
+      "title": "Recipe edit",
+      "unit": "USD",
+      "due": 5850
+    },
+    {
+      "job": "H49",
+      "title": "活动剪辑",
+      "unit": "CNY",
+      "due": 78000
+    },
+    {
+      "job": "H50",
+      "title": "Node setup notes",
+      "unit": "sats",
+      "due": 15700
+    },
+    {
+      "job": "H51",
+      "title": "样本标注",
+      "unit": "USD",
+      "due": 6150
+    },
+    {
+      "job": "H52",
+      "title": "Sponsor banner",
+      "unit": "USDC",
+      "due": 8450
+    },
+    {
+      "job": "H53",
+      "title": "名片排版",
+      "unit": "CNY",
+      "due": 9800
+    },
+    {
+      "job": "H54",
+      "title": "Interview mix",
+      "unit": "USD",
+      "due": 13800
+    },
+    {
+      "job": "H55",
+      "title": "钱包演示",
+      "unit": "sats",
+      "due": 27000
+    },
+    {
+      "job": "H56",
+      "title": "Poster lettering",
+      "unit": "CNY",
+      "due": 42000
+    },
+    {
+      "job": "H57",
+      "title": "播客提纲",
+      "unit": "USDC",
+      "due": 6000
+    },
+    {
+      "job": "H58",
+      "title": "Volunteer handbook",
+      "unit": "USD",
+      "due": 7500
+    },
+    {
+      "job": "H59",
+      "title": "直播控场",
+      "unit": "CNY",
+      "due": 56000
+    },
+    {
+      "job": "H60",
+      "title": "Onboarding guide",
+      "unit": "sats",
+      "due": 19000
+    }
+  ],
+  "messages": [
+    {
+      "id": "T01",
+      "job": "H01",
+      "at": "2026-10-01T09:01:00Z",
+      "text": "展架和海报的修图费一起转给你了，辛苦啦。"
+    },
+    {
+      "id": "T02",
+      "job": "H02",
+      "at": "2026-10-01T10:02:00Z",
+      "text": "We approved the new map this morning. Payment is scheduled for Friday."
+    },
+    {
+      "id": "T03",
+      "job": "H03",
+      "at": "2026-10-02T11:03:00Z",
+      "text": "音频收到了，正在审核，晚点反馈。"
+    },
+    {
+      "id": "T04",
+      "job": "H04",
+      "at": "2026-10-02T12:04:00Z",
+      "text": "Just paid your invoice for the six icons. They look great!"
+    },
+    {
+      "id": "T05",
+      "job": "H05",
+      "at": "2026-10-03T13:05:00Z",
+      "text": "译稿漏掉了整页素菜，这次我们拒收。"
+    },
+    {
+      "id": "T06",
+      "job": "H06",
+      "at": "2026-10-03T14:06:00Z",
+      "text": "Has the payment for the show notes gone through yet?"
+    },
+    {
+      "id": "T07",
+      "job": "H07",
+      "at": "2026-10-04T15:07:00Z",
+      "text": "第一笔 65 USDC 已付，余款下周结。"
+    },
+    {
+      "id": "T08",
+      "job": "H08",
+      "at": "2026-10-04T16:08:00Z",
+      "text": "I sent the full fee in two transfers. Thanks for the quick turnaround."
+    },
+    {
+      "id": "T09",
+      "job": "H09",
+      "at": "2026-10-05T08:09:00Z",
+      "text": "纪要验收通过，款项月底统一发放。"
+    },
+    {
+      "id": "T10",
+      "job": "H10",
+      "at": "2026-10-05T09:10:00Z",
+      "text": "The client has paid you in full for the landing page."
+    },
+    {
+      "id": "T11",
+      "job": "H11",
+      "at": "2026-10-06T10:11:00Z",
+      "text": "字幕费 26.50 美元已经汇出，请查收。"
+    },
+    {
+      "id": "T12",
+      "job": "H12",
+      "at": "2026-10-06T11:12:00Z",
+      "text": "The curator is still reviewing your draft. We'll get back to you on Tuesday."
+    },
+    {
+      "id": "T13",
+      "job": "H13",
+      "at": "2026-10-07T12:13:00Z",
+      "text": "这张封面的设计费是今天付吗？"
+    },
+    {
+      "id": "T14",
+      "job": "H14",
+      "at": "2026-10-07T13:14:00Z",
+      "text": "We're declining this delivery because the background noise is still audible."
+    },
+    {
+      "id": "T15",
+      "job": "H15",
+      "at": "2026-10-08T14:15:00Z",
+      "text": "访谈整理费已经打到你留的账户了。"
+    },
+    {
+      "id": "T16",
+      "job": "H16",
+      "at": "2026-10-08T15:16:00Z",
+      "text": "Your tagging fee has been paid. The receipt is in your dashboard."
+    },
+    {
+      "id": "T17",
+      "job": "H17",
+      "at": "2026-10-09T16:17:00Z",
+      "text": "画稿已验收，明早给你转账。"
+    },
+    {
+      "id": "T18",
+      "job": "H18",
+      "at": "2026-10-09T08:18:00Z",
+      "text": "We sent you 175 USDC for the examples today."
+    },
+    {
+      "id": "T19",
+      "job": "H19",
+      "at": "2026-10-10T09:19:00Z",
+      "text": "排版费分两次付清了，麻烦核对一下。"
+    },
+    {
+      "id": "T20",
+      "job": "H20",
+      "at": "2026-10-10T10:20:00Z",
+      "text": "Your sketch is awaiting review by the landscape designer."
+    },
+    {
+      "id": "T21",
+      "job": "H21",
+      "at": "2026-10-11T11:21:00Z",
+      "text": "录音缺了最后两句，甲方明确拒付这单费用。"
+    },
+    {
+      "id": "T22",
+      "job": "H22",
+      "at": "2026-10-11T12:22:00Z",
+      "text": "I've paid the tutorial invoice in full. Thanks for including the screenshots."
+    },
+    {
+      "id": "T23",
+      "job": "H23",
+      "at": "2026-10-12T13:23:00Z",
+      "text": "这期周报已交给编辑，等她审核完再通知你。"
+    },
+    {
+      "id": "T24",
+      "job": "H24",
+      "at": "2026-10-12T14:24:00Z",
+      "text": "The index passed our final checks. We'll send your fee tomorrow."
+    },
+    {
+      "id": "T25",
+      "job": "H25",
+      "at": "2026-10-13T15:25:00Z",
+      "text": "房间照片都下载好了，拍摄费已支付。"
+    },
+    {
+      "id": "T26",
+      "job": "H26",
+      "at": "2026-10-13T16:26:00Z",
+      "text": "We can't accept this submission. The mockup is for a different model."
+    },
+    {
+      "id": "T27",
+      "job": "H27",
+      "at": "2026-10-14T08:27:00Z",
+      "text": "这批录入的报酬已全额转出，请核对。"
+    },
+    {
+      "id": "T28",
+      "job": "H28",
+      "at": "2026-10-14T09:28:00Z",
+      "text": "Could you confirm whether the badge design fee has reached you?"
+    },
+    {
+      "id": "T29",
+      "job": "H29",
+      "at": "2026-10-15T10:29:00Z",
+      "text": "插图款 14500 聪已转给你，谢谢。"
+    },
+    {
+      "id": "T30",
+      "job": "H30",
+      "at": "2026-10-15T11:30:00Z",
+      "text": "The team signed off on the recording. You'll be paid in the next payout cycle."
+    },
+    {
+      "id": "T31",
+      "job": "H31",
+      "at": "2026-10-16T12:31:00Z",
+      "text": "上次说要等到下周，后来预算提前批了。今天已把插画尾款转给你，连同定金一共 720 元。"
+    },
+    {
+      "id": "T32",
+      "job": "H32",
+      "at": "2026-10-16T13:32:00Z",
+      "text": "I told you yesterday that the transfer had cleared. The bank reversed it overnight, and we're trying to find out why."
+    },
+    {
+      "id": "T33",
+      "job": "H33",
+      "at": "2026-10-17T14:33:00Z",
+      "text": "群里说的“验收通过”是第一批。你这单是第二批，老师还在逐张审核。"
+    },
+    {
+      "id": "T34",
+      "job": "H34",
+      "at": "2026-10-17T15:34:00Z",
+      "text": "We'd planned to pay on Monday, but accounts sent the full glossary fee this afternoon instead."
+    },
+    {
+      "id": "T35",
+      "job": "H35",
+      "at": "2026-10-18T16:35:00Z",
+      "text": "昨晚问你要的收款地址已经核对过了。今天的答疑费全额付了，回执稍后补发。"
+    },
+    {
+      "id": "T36",
+      "job": "H36",
+      "at": "2026-10-18T08:36:00Z",
+      "text": "We were going to accept the artwork pending a color check. The proof failed that check, so we're rejecting the delivery."
+    },
+    {
+      "id": "T37",
+      "job": "H37",
+      "at": "2026-10-19T09:37:00Z",
+      "text": "昨天我说“已经付了”是看错了表。测评稿确实验收了，实际要等到周四才打款。"
+    },
+    {
+      "id": "T38",
+      "job": "H38",
+      "at": "2026-10-19T10:38:00Z",
+      "text": "You asked if we'd settled the entire bill. So far we've paid only the first of the three equal installments."
+    },
+    {
+      "id": "T39",
+      "job": "H39",
+      "at": "2026-10-20T11:39:00Z",
+      "text": "你问到上周那一集的款，财务确认上周那集已经结清。这条回复只涉及上周的旧单。"
+    },
+    {
+      "id": "T40",
+      "job": "H40",
+      "at": "2026-10-20T12:40:00Z",
+      "text": "The first payment went out last week. I've just sent the remaining 20,000 sats, so we're square."
+    },
+    {
+      "id": "T41",
+      "job": "H41",
+      "at": "2026-10-21T13:41:00Z",
+      "text": "财务先转了款又退回，复核发现导览稿有大段缺失，主办方最终决定拒付。"
+    },
+    {
+      "id": "T42",
+      "job": "H42",
+      "at": "2026-10-21T14:42:00Z",
+      "text": "The email saying “approved” was sent in error. The animation is still under review by the brand team."
+    },
+    {
+      "id": "T43",
+      "job": "H43",
+      "at": "2026-10-22T15:43:00Z",
+      "text": "早上我还在催会计，刚收到她的回信，校对费 455 元已经付清。"
+    },
+    {
+      "id": "T44",
+      "job": "H44",
+      "at": "2026-10-22T16:44:00Z",
+      "text": "When you wrote “paid in full,” were you referring to this quiz or the previous assignment?"
+    },
+    {
+      "id": "T45",
+      "job": "H45",
+      "at": "2026-10-23T08:45:00Z",
+      "text": "之前担心预算不够，现在图标已经验收，等周一财务上班就给你付款。"
+    },
+    {
+      "id": "T46",
+      "job": "H46",
+      "at": "2026-10-23T09:46:00Z",
+      "text": "We've paid for all the scans. The earlier note about holding the fee was from before we received the missing page."
+    },
+    {
+      "id": "T47",
+      "job": "H47",
+      "at": "2026-10-24T10:47:00Z",
+      "text": "昨天只付了四分之一，刚才又转了 240 USDC。这单现在已经结清了。"
+    },
+    {
+      "id": "T48",
+      "job": "H48",
+      "at": "2026-10-24T11:48:00Z",
+      "text": "I had asked for a rewrite, but the chef has since approved your existing draft. Expect payment next week."
+    },
+    {
+      "id": "T49",
+      "job": "H49",
+      "at": "2026-10-25T12:49:00Z",
+      "text": "昨晚发的那笔剪辑费今早被银行撤销了，我还在查原因，暂时没有重新打款。"
+    },
+    {
+      "id": "T50",
+      "job": "H50",
+      "at": "2026-10-25T13:50:00Z",
+      "text": "After we paid you for the setup notes, our bookkeeper flagged a possible duplicate. The payment is now in dispute."
+    },
+    {
+      "id": "T51",
+      "job": "H51",
+      "at": "2026-10-26T14:51:00Z",
+      "text": "之前说修改后就能过，但复查还是有很多错标。项目组最终拒收了这一批。"
+    },
+    {
+      "id": "T52",
+      "job": "H52",
+      "at": "2026-10-26T15:52:00Z",
+      "text": "Sorry for the delay. The transfer failed on Friday, but we paid the full 84.50 USDC this morning."
+    },
+    {
+      "id": "T53",
+      "job": "H53",
+      "at": "2026-10-27T16:53:00Z",
+      "text": "上次已经结过钱的是旧版名片。新版昨天刚交，客户还在审稿。"
+    },
+    {
+      "id": "T54",
+      "job": "H54",
+      "at": "2026-10-27T08:54:00Z",
+      "text": "I said I'd pay the balance once the guest approved the mix. She did, and I've just wired the last hundred dollars."
+    },
+    {
+      "id": "T55",
+      "job": "H55",
+      "at": "2026-10-28T09:55:00Z",
+      "text": "昨天转的那笔已经冲回，今天换了地址重新支付了全部演示费。"
+    },
+    {
+      "id": "T56",
+      "job": "H56",
+      "at": "2026-10-28T10:56:00Z",
+      "text": "The payment confirmation you forwarded is for last month's poster. That's the only invoice I can comment on today."
+    },
+    {
+      "id": "T57",
+      "job": "H57",
+      "at": "2026-10-29T11:57:00Z",
+      "text": "昨晚还在讨论要不要改，今天主编已经确认通过，稿费会随下批账单一起付。"
+    },
+    {
+      "id": "T58",
+      "job": "H58",
+      "at": "2026-10-29T12:58:00Z",
+      "text": "We sent your full fee yesterday. We're disputing an extra charge on the same invoice and have asked accounting to investigate."
+    },
+    {
+      "id": "T59",
+      "job": "H59",
+      "at": "2026-10-30T13:59:00Z",
+      "text": "上午你问有没有付款，当时还没走完流程。刚才财务确认这场直播的费用已经转账成功。"
+    },
+    {
+      "id": "T60",
+      "job": "H60",
+      "at": "2026-10-30T14:00:00Z",
+      "text": "The reviewer had marked the old guide as complete. Your replacement is back in the review queue, and no decision has been made yet."
+    }
+  ]
+}

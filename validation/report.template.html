@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="data:,">
+  <title>从漏掉的 4 笔开始 · Receipt Desk 实测报告</title>
+  <style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#cases">跳到逐笔对照</a>
+<header><div class="wrap head">
+  <a class="brand" href="../studio/index.html"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#07564e"/><path d="M10 8.5h16v19l-4-2-4 2-4-2-4 2Z M14 13h8m-8 4h4" fill="none" stroke="white" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25.5" cy="23.5" r="7.5" fill="#aeeacb" stroke="#07564e"/><path d="m22 23.5 2.25 2.25 4.6-5" fill="none" stroke="#07564e" stroke-width="1.8" stroke-linecap="round"/></svg>Receipt Desk</a>
+  <nav aria-label="作品导航"><a href="../studio/index.html">回款工作台</a><a href="../second-look/index.html">试判 7 笔 →</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="mast"><div class="eyebrow">SPARK X2.6 · 本地实测 / 双语模拟订单</div>
+    <div class="switch" role="group" aria-label="样本组">
+      <button id="blind" aria-pressed="true">60 单封存盲测</button>
+      <button id="dev" aria-pressed="false">48 单开发复测</button>
+    </div>
+  </div>
+  <noscript>请启用本地脚本查看对照。所有样本均为虚构，两组均未达到预定的全项标准。</noscript>
+  <section id="hero" aria-label="实测结论"></section>
+  <section class="split" aria-label="分组和合计"><article id="groups"></article><article id="totals"></article></section>
+  <details class="paper" id="criteria"><summary>逐项验收与预设规则</summary><div id="tests"></div></details>
+  <section id="cases" tabindex="-1">
+    <div class="section-head"><div><div class="eyebrow">CASE FILES</div><h2>打开每笔订单的证据</h2></div><p id="count" role="status"></p></div>
+    <div class="filters">
+      <label>看哪一组<select id="filter" aria-label="筛选样本">
+        <option value="miss">新版漏掉的相符订单</option>
+        <option value="route">新版分流有误</option>
+        <option value="label">新版分类有误</option>
+        <option value="old">原版有偏差</option>
+        <option value="changed">两版判断不同</option>
+        <option value="all">全部订单</option>
+      </select></label>
+      <label>查找<input id="search" type="search" autocomplete="off" placeholder="单号、通知、币种或流水号" aria-label="搜索订单"></label>
+      <button class="ghost" id="clear">查看全部</button>
+    </div>
+    <div id="rows"></div>
+  </section>
+  <section class="paper" id="controls"></section>
+  <details class="paper" id="method"><summary>模型吐出了什么？如何选择新版？</summary><div id="params"></div></details>
+  <article id="books"></article>
+  <footer>所有金额均为模拟数据。小样本由 AI 编写和标注，未由独立会计人员复标。无法据此推算真实误判率，也不能验证凭据真实性、手续费或汇率。页面不连接银行或钱包。</footer>
+</main>
+<script type="application/json" id="evidence">__DATA__</script>
+<script>__JS__</script>
+</body></html>

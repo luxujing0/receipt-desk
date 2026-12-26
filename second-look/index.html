@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>七笔复核 · Receipt Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075b55'/%3E%3Cpath d='M9 16l5 5 10-11' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>:root{--ink:#173833;--dim:#546b66;--green:#00695b;--line:#d6e3de;--tint:#e7f5ef;--warm:#925208}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#f4f7f5;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,textarea{font:inherit;color:inherit}
+button,summary,label.option{cursor:pointer}
+button{border:0;background:transparent;padding:0}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #308d79;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3,p,blockquote,fieldset{margin:0}
+h1,h2,h3{line-height:1.38}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.035em}
+h2{font-size:21px}
+h3{font-size:15px}
+a,summary,.link,.ok,.eyebrow{color:var(--green)}
+a{text-decoration:none}
+.link:hover:not(:disabled),a:hover{text-decoration:underline}
+small,.hero p,.footbar,.method,#summary p,.count{font-size:13px;color:var(--dim)}
+.wrap{width:min(1080px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top,.brand,.top nav,.btn,.between,.hero,.footbar,.buttons,.paper-head,.sum,.line,.origin,.count{display:flex;align-items:center;gap:12px}
+.top{min-height:70px;gap:28px}
+.brand{font-size:19px;letter-spacing:-.035em;font-weight:750;gap:9px;margin-right:auto}
+.top nav{font-size:14px;gap:20px}
+.btn{justify-content:center;background:white;color:var(--green);border:1px solid #bbd3cb;border-radius:9px;gap:7px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn:hover:enabled,.recap button:hover,.option:hover,#steps button:hover{background:#f1faf6;border-color:var(--green)}
+.btn.solid{background:var(--green);border-color:var(--green);color:white}
+.btn.solid:enabled:hover{background:#004e43}
+.hero,.between,.paper-head,.sum{justify-content:space-between}
+.hero{margin:32px 0 21px}
+.hero p{margin-top:6px;font-size:15px}
+.count{align-items:baseline;gap:7px;white-space:nowrap}
+.count strong{font-size:32px;color:var(--green)}
+#steps{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:16px;scroll-margin-top:12px}
+#steps button{display:flex;gap:9px;align-items:center;justify-content:center;padding:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--dim);font-size:14px}
+#steps span{background:#edf2f0;border-radius:50%;min-width:23px;font-size:13px;line-height:23px;font-weight:600}
+#steps .done span{background:#caf0dc;color:#035345}
+#steps button[aria-current="step"]{background:var(--green);color:white;border-color:var(--green)}
+#steps button[aria-current="step"] span{background:white;color:var(--green)}
+.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:16px;align-items:start}
+.card,.paper,dialog{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #18443506;padding:25px;color:inherit;min-width:0;overflow-wrap:anywhere}
+.eyebrow{font-size:13px;letter-spacing:.06em;font-weight:700;margin-bottom:7px}
+.due{text-align:right;flex-shrink:0}
+.due b{font-size:24px;line-height:1.3}
+.message,.ledger,.model{margin-top:18px;padding-top:17px;border-top:1px dashed #ceddd7}
+blockquote{margin-top:10px;background:#f2f7f5;padding:13px 16px;border-left:3px solid #79b7a9;border-radius:0 8px 8px 0;font-size:17px;white-space:pre-wrap}
+.line{padding:9px 0;border-bottom:1px solid #edf1ef}
+.line small{margin-right:auto}
+.line code,code{color:var(--green)}
+.sum{font-size:14px;margin-top:9px}
+.sum b{font-size:17px}
+.pending{background:#fff3da;color:var(--warm);border-radius:6px;font-size:12px;padding:3px 8px}
+.model p,.explanation p,.my-note{margin:9px 0;font-size:14px}
+details{font-size:13px}
+details[open] summary{margin-bottom:10px}
+pre,.my-note{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:4px 0;background:#f5f8f6;padding:6px 10px}
+fieldset{border:none;padding:0;min-width:0;margin:17px 0}
+.option{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.option:has(input:checked){border-color:var(--green);background:var(--tint)}
+.option input{accent-color:var(--green);width:17px;height:17px;flex-shrink:0;margin:4px 0}
+.option small,.hint,.verdict b,.metrics b{display:block;margin-top:3px}
+.note-label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
+textarea{display:block;width:100%;border-radius:9px;resize:vertical;padding:11px;border:1px solid #bfcfc9;margin-top:6px;font-size:14px}
+.wide{width:100%;margin-top:17px;padding:11px;font-size:15px}
+.hint{text-align:center;margin-top:8px}
+.verdict,.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:17px 0}
+.verdict div,.metrics div,.explanation{padding:13px;background:#f2f7f5;border-radius:10px}
+.explanation{margin:15px 0;background:var(--tint)}
+.explanation p{margin-bottom:0}
+.different{color:var(--warm)}
+.footbar{margin:18px 0 9px;flex-wrap:wrap}
+.origin{margin-right:auto;gap:8px;flex-wrap:wrap}
+.method{margin-bottom:48px}
+.method p{max-width:76ch;margin:10px 0}
+#summary p{margin:10px 0;font-size:14px}
+.metrics{grid-template-columns:repeat(4,1fr);margin-bottom:26px}
+.metrics b{font-size:22px}
+table{border-collapse:collapse;width:100%;margin:12px 0;text-align:right}
+th,td{padding:10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead{font-size:13px;color:var(--dim);background:#f2f7f5}
+.details-title{margin:28px 0 10px}
+.recap button{width:100%;display:grid;grid-template-columns:1.35fr .8fr 1fr 1fr;gap:7px;padding:13px 8px;text-align:left;border-top:1px solid var(--line);font-size:14px}
+dialog{width:min(400px,90%)}
+dialog p{margin:12px 0 20px}
+dialog::backdrop{background:#123e3877}
+.buttons{justify-content:flex-end}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 14px;border-radius:8px;background:var(--ink);color:white}
+@media(max-width:820px){
+ .grid{grid-template-columns:1fr}
+ .top{gap:14px}
+ .hero{margin:20px 0 14px}
+ .card,.paper{padding:18px}
+ .recap button{grid-template-columns:1fr 1fr;font-size:13px}
+ .recap span:nth-child(even){text-align:right}
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ tr{display:block;background:#f4f8f6;border-radius:8px;padding:10px}
+ td,th{padding:3px 0;font-size:13px;border:none}
+ td{display:flex;gap:6px;justify-content:space-between}
+ td::before{content:attr(data-field);color:var(--dim)}
+}
+@media(max-width:620px){
+ .top,.hero{flex-wrap:wrap;gap:8px}
+ .top{padding:10px 0}
+ .top nav{order:3;width:100%;font-size:13px}
+ .brand{font-size:17px;gap:6px}
+ .brand svg{width:28px}
+ .btn:not(.wide){font-size:13px;padding:7px 9px}
+ .hero p{font-size:14px}
+ .count strong{font-size:18px}
+ #steps{gap:4px;margin-bottom:10px}
+ #steps button{flex-direction:column;font-size:12px;padding:5px 0;gap:2px}
+ #steps span{min-width:20px;line-height:20px;font-size:12px}
+ .paper-head,.between,.line{flex-wrap:wrap;gap:5px}
+ .paper-head h2,#decision h2,.due b{font-size:18px}
+ .paper,.card{padding:15px;border-radius:12px}
+ .message,.ledger,.model{margin-top:13px;padding-top:13px}
+ .line,.line small{font-size:12px}
+ blockquote{font-size:16px;padding:10px}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .origin{display:block;width:100%}
+ .origin span{display:block}
+ textarea{font-size:16px}
+ tbody{grid-template-columns:1fr}
+}</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#07564e"/><path d="M10 8.5h16v19l-4-2-4 2-4-2-4 2Z" fill="none" stroke="white" stroke-width="1.75" stroke-linejoin="round"/><path d="M14 13h8m-8 4h4" stroke="white" stroke-linecap="round" stroke-width="1.7"/><circle cx="25.5" cy="23.5" r="7.5" fill="#aeeacb" stroke="#07564e" stroke-width="1.25"/><path d="m22 23.5 2.25 2.25 4.6-5" fill="none" stroke="#07564e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Receipt Desk</div>
+  <nav aria-label="参赛作品"><a href="../studio/index.html" rel="noopener noreferrer">回款工作台 →</a><a href="../validation/report.html" rel="noopener noreferrer">完整报告 →</a></nav>
+  <button id="export" class="btn" disabled title="提交判断后可导出已复核记录"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出复核 CSV</button>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div><h1>这笔钱，算这单的吗？</h1><p>金额都对得上，为什么还要复核？读完通知和流水，先做判断，再看预设依据。</p></div>
+    <div class="count"><span>已复核</span> <strong id="done">0</strong><span> / 7 笔</span></div>
+  </div>
+  <nav id="steps" aria-label="逐笔切换"></nav>
+  <div id="stepsNote" aria-live="polite" class="sr"></div>
+  <div id="workspace" tabindex="-1">
+    <div class="grid" id="grid">
+      <article class="paper" id="evidence" aria-labelledby="job"></article>
+      <section class="card" id="decision" aria-labelledby="choiceTitle" tabindex="-1"></section>
+    </div>
+    <section id="summary" class="card" hidden aria-labelledby="summaryTitle" tabindex="-1"></section>
+  </div>
+  <div class="footbar">
+    <div class="origin"><b>60 单封存测试 · 虚构数据</b><span>仅本页保存判断，离开前请导出。不会修改实测或账本。</span></div>
+    <button class="link" id="showSummary" hidden>查看汇总 →</button>
+    <button class="link" id="copyCSV" disabled>复制 CSV</button>
+    <button class="link" id="restart" disabled>重新开始</button>
+  </div>
+  <details class="method"><summary>这七笔是怎么挑出来的？</summary>
+    <p>从 60 笔的 V2 实测结果里，只取转为人工复核的订单。查看同一任务的全部流水，要求流水号没有跨单或内容冲突、每条都为同币种入账、完全重复的记录只计一次，且合计正好等于应收。筛选不读取预设答案。</p>
+    <p>Spark 在本地只判断通知类别。程序保留完整通知，再检查流水和文字冲突。建议复核相符要求本次已付款的明确陈述、有效凭据和无未解决的争议。遇到旧消息、更正或提问时，按当前任务的最新有效信息判断。</p>
+    <p>每笔提交后才在页面显示该笔预设。答案来自事先标注的虚构样例，未经过独立人工复标。离线文件含答案，适合自查，不作为受监考的测验。浏览器仅在内存中保留本次决定，请在刷新或离开前导出。</p>
+  </details>
+</main>
+<dialog id="reset" aria-labelledby="resetTitle"><h2 id="resetTitle">重新开始复核？</h2><p>这会清空当前页面的选择和备注。若想保留本轮结果，请先取消并导出 CSV。</p><div class="buttons"><button id="cancel" class="btn">取消</button><button id="resetConfirm" class="btn solid">清空本轮</button></div></dialog>
+<dialog id="copyPanel" aria-labelledby="copyTitle">
+  <h2 id="copyTitle">复制当前复核结果</h2>
+  <label>选择下方文本，按 Ctrl+C 或长按复制。<textarea id="csvText" readonly rows="6"></textarea></label>
+  <div class="buttons"><button id="closeCopy" class="btn solid">完成</button></div>
+</dialog>
+<div role="status" class="toast" id="toast" hidden></div>
+<noscript>请开启 JavaScript 完成本地复核。页面不需要联网或下载模型。</noscript>
+<script type="application/json" id="cases">[{"job":"H01","title":"海报修图","unit":"CNY","due":16800,"signal":"UNCLEAR","quote":"展架和海报的修图费一起转给你了，辛苦啦。","text":"展架和海报的修图费一起转给你了，辛苦啦。","message":"T01","grounded":true,"state":"REVIEW","reason":"款项与通知状态不一致","action":"向付款方确认流水归属","refs":["PAY-001-1"],"evidence":16800,"matched":0,"lines":[{"job":"H01","ref":"PAY-001-1","unit":"CNY","amount":16800,"status":"CREDIT"}],"total":16800,"ms":249,"raw":"{\"label\": \"UNCLEAR\"}"},{"job":"H19","title":"课件排版","unit":"CNY","due":29800,"signal":"REVIEW","quote":"排版费分两次付清了，麻烦核对一下。","text":"排版费分两次付清了，麻烦核对一下。","message":"T19","grounded":true,"state":"REVIEW","reason":"款项与通知状态不一致","action":"向付款方确认流水归属","refs":["PAY-019-1","PAY-019-2"],"evidence":29800,"matched":0,"lines":[{"job":"H19","ref":"PAY-019-1","unit":"CNY","amount":10000,"status":"CREDIT"},{"job":"H19","ref":"PAY-019-2","unit":"CNY","amount":19800,"status":"CREDIT"}],"total":29800,"ms":173,"raw":"{\"label\": \"REVIEW\"}"},{"job":"H21","title":"短片配音","unit":"CNY","due":66000,"signal":"DECLINED","quote":"录音缺了最后两句，甲方明确拒付这单费用。","text":"录音缺了最后两句，甲方明确拒付这单费用。","message":"T21","grounded":true,"state":"REVIEW","reason":"款项与通知状态不一致","action":"向付款方确认流水归属","refs":["PAY-021-1"],"evidence":66000,"matched":0,"lines":[{"job":"H21","ref":"PAY-021-1","unit":"CNY","amount":66000,"status":"CREDIT"}],"total":66000,"ms":165,"raw":"{\"label\": \"DECLINED\"}"},{"job":"H24","title":"Book index","unit":"USD","due":6400,"signal":"APPROVED","quote":"The index passed our final checks. We'll send your fee tomorrow.","text":"The index passed our final checks. We'll send your fee tomorrow.","message":"T24","grounded":true,"state":"REVIEW","reason":"款项与通知状态不一致","action":"向付款方确认流水归属","refs":["PAY-024-1"],"evidence":6400,"matched":0,"lines":[{"job":"H24","ref":"PAY-024-1","unit":"USD","amount":6400,"status":"CREDIT"}],"total":6400,"ms":145,"raw":"{\"label\": \"APPROVED\"}"},{"job":"H28","title":"Conference badge","unit":"CNY","due":12000,"signal":"UNCLEAR","quote":"Could you confirm whether the badge design fee has reached you?","text":"Could you confirm whether the badge design fee has reached you?","message":"T28","grounded":true,"state":"REVIEW","reason":"款项与通知状态不一致","action":"向付款方确认流水归属","refs":["PAY-028-1"],"evidence":12000,"matched":0,"lines":[{"job":"H28","ref":"PAY-028-1","unit":"CNY","amount":12000,"status":"CREDIT"}],"total":12000,"ms":192,"raw":"{\"label\": \"UNCLEAR\"}"},{"job":"H31","title":"课程插画","unit":"CNY","due":72000,"signal":"SENT","quote":"上次说要等到下周，后来预算提前批了。今天已把插画尾款转给你，连同定金一共 720 元。","text":"上次说要等到下周，后来预算提前批了。今天已把插画尾款转给你，连同定金一共 720 元。","message":"T31","grounded":true,"state":"REVIEW","reason":"付款判断与通知全文可能冲突","action":"核对否定、疑问、付款时间及冲正记录","refs":["PAY-031-1","PAY-031-2"],"evidence":72000,"matched":0,"lines":[{"job":"H31","ref":"PAY-031-1","unit":"CNY","amount":24000,"status":"CREDIT"},{"job":"H31","ref":"PAY-031-2","unit":"CNY","amount":48000,"status":"CREDIT"}],"total":72000,"ms":183,"raw":"{\"label\": \"SENT\"}"},{"job":"H59","title":"直播控场","unit":"CNY","due":56000,"signal":"SENT","quote":"上午你问有没有付款，当时还没走完流程。刚才财务确认这场直播的费用已经转账成功。","text":"上午你问有没有付款，当时还没走完流程。刚才财务确认这场直播的费用已经转账成功。","message":"T59","grounded":true,"state":"REVIEW","reason":"付款判断与通知全文可能冲突","action":"核对否定、疑问、付款时间及冲正记录","refs":["PAY-059-1"],"evidence":56000,"matched":0,"lines":[{"job":"H59","ref":"PAY-059-1","unit":"CNY","amount":56000,"status":"CREDIT"}],"total":56000,"ms":207,"raw":"{\"label\": \"SENT\"}"}]</script>
+<script type="application/json" id="feedback">{"answers":{"H01":{"state":"MATCH","label":"SENT","why":"“一起转给你了”说的是已经转出。样本里的 168 元流水归在这笔修图任务下，金额相等。实际接单时还要确认合并付款覆盖了哪些项目。"},"H19":{"state":"MATCH","label":"SENT","why":"“分两次付清了”表明付款已完成。“麻烦核对”是请求查收，并非仍在审核。100 元和 198 元分属不同流水，合计 298 元。"},"H21":{"state":"REVIEW","label":"DECLINED","why":"通知明确写着“拒付这单费用”。即使有一笔 660 元入账，也缺少对方已付款的说明。先核对流水归属和争议情况。"},"H24":{"state":"REVIEW","label":"APPROVED","why":"“We’ll send”承诺明天支付。验收已经完成，汇款仍是将来时。不能直接把这笔 64 美元入账归给本单。"},"H28":{"state":"REVIEW","label":"UNCLEAR","why":"“Could you confirm whether…”只是在问有没有收到款。按事先约定的规则，提问本身不能确认本次已汇款，还要核查 120 元的来源。"},"H31":{"state":"MATCH","label":"SENT","why":"“等到下周”是先前的计划，后文已经更新为“今天已把插画尾款转给你”。240 元和 480 元合计 720 元。旧时间线索让全文检查过于保守。"},"H59":{"state":"MATCH","label":"SENT","why":"“还没走完流程”描述上午的进展。最新一句说财务刚刚确认转账成功，流水也有同币种的 560 元。不能只看旧的否定词。"}},"original":{"CNY":134500,"USD":18275,"USDC":59850,"sats":74200},"expected":{"CNY":309100,"USD":18275,"USDC":59850,"sats":74200},"v2Count":13,"expectedCount":17}</script>
+<script id="app">"use strict";
+const $=id=>document.getElementById(id);
+const cases=JSON.parse($("cases").textContent);
+const feedback=()=>JSON.parse($("feedback").textContent);
+const labels={SENT:"声称已付",APPROVED:"已验收或承诺付款",REVIEW:"审核中",DECLINED:"未通过或拒付",UNCLEAR:"无法确定"};
+const choice={MATCH:"建议复核相符",REVIEW:"暂缓"};
+const decisions=new Map(), drafts=new Map();
+let current=0, timer;
+const units=["CNY","USD","USDC","sats"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const amount=(value,unit)=>unit==="sats"?String(value):(value/100).toFixed(2);
+const money=(value,unit)=>Number(amount(value,unit)).toLocaleString("en-US",{minimumFractionDigits:unit==="sats"?0:2,maximumFractionDigits:unit==="sats"?0:2});
+const figure=(value,unit)=>`<b>${money(value,unit)}</b> <small>${unit}</small>`;
+const complete=()=>decisions.size===cases.length;
+function notice(message){
+  clearTimeout(timer);
+  $("toast").textContent=message;
+  $("toast").hidden=false;
+  timer=setTimeout(()=>{$("toast").hidden=true},3500);
+}
+function locationFor(hash){
+  try {history.replaceState(null,"","#"+hash);}
+  catch { /* A read-only embedded preview can block history writes. */ }
+}
+function progress(){
+  $("done").textContent=decisions.size;
+  $("export").disabled=!decisions.size;
+  $("copyCSV").disabled=!decisions.size;
+  $("export").title=decisions.size?`导出已复核的 ${decisions.size} 笔，不含未回答的任务`:"提交判断后可导出已复核记录";
+  $("restart").disabled=!decisions.size&&!drafts.size;
+  $("showSummary").hidden=!complete()||current<0;
+  $("steps").innerHTML=cases.map((r,i)=>{
+    const done=decisions.has(r.job), name=done?"已复核":drafts.has(r.job)?"有草稿":"未复核";
+    return `<button data-index="${i}" aria-current="${i===current?"step":"false"}" aria-label="第 ${i+1} 笔，${r.job}，${name}" class="${done?"done":""}">
+      <span>${done?"✓":i+1}</span><b>${r.job}</b></button>`;
+  }).join("");
+  $("stepsNote").textContent=`已复核 ${decisions.size} 笔，共 7 笔。${current>=0?"当前 "+cases[current].job:"汇总"}`;
+}
+function evidence(r){
+  const lines=r.lines.map((p,i)=>{
+    const repeated=r.lines.slice(0,i).some(t=>t.ref===p.ref);
+    return `<div class="line"><code>${esc(p.ref)}</code><small>${repeated?"重复，已剔除":"已入账 · CREDIT"}</small><span>${figure(p.amount,p.unit)}</span></div>`;
+  }).join("");
+  $("evidence").innerHTML=`<div class="paper-head">
+      <div><div class="eyebrow">第 ${current+1} 笔　/　${r.job}</div><h2 id="job">${esc(r.title)}</h2></div>
+      <div class="due"><small>本单应收</small><div>${figure(r.due,r.unit)}</div></div>
+    </div>
+    <section class="message"><div class="between"><h3>付款方通知</h3><small>${r.message} · 原文</small></div>
+      <blockquote lang="${/^[A-Za-z]/.test(r.text)?"en":"zh-CN"}">${esc(r.text)}</blockquote></section>
+    <section class="ledger"><div class="between"><h3>对应流水</h3><small>${r.lines.length} 行原始记录</small></div>
+      ${lines}<div class="sum"><span>同币去重合计</span><span>${figure(r.total,r.unit)}</span></div></section>
+    <section class="model"><div class="between"><h3>V2 原判</h3><span class="pending">交人工复核</span></div>
+      <p>Spark 把通知归为「<b>${labels[r.signal]}</b>」。${esc(r.reason)}。</p>
+      <details><summary>原始模型输出与核对建议</summary>
+        <small>本地 Spark-X2.6-1.7B · ${r.ms} ms</small>
+        <pre>${esc(r.raw)}</pre><p>${esc(r.action)}。原始相符金额为 ${figure(r.matched,r.unit)}。</p>
+      </details></section>`;
+}
+function promptFor(r){
+  const draft=drafts.get(r.job)||{};
+  $("decision").innerHTML=`<div class="eyebrow">你的判断</div><h2 id="choiceTitle">这条通知支持本单已付款吗？</h2>
+    <fieldset><legend class="sr">选择一种复核建议</legend>
+      ${Object.entries(choice).map(([key,name])=>`<label class="option">
+        <input type="radio" name="verdict" value="${key}" ${draft.value===key?"checked":""}>
+        <span><b>${name}</b><small>${key==="MATCH"?"通知明确说本单已付，且与流水吻合。":"付款尚未明确，或仍存在冲突和争议。"}</small></span></label>`).join("")}
+    </fieldset>
+    <label for="note" class="note-label">判断依据 <small>选填 · 仅留在本页与导出文件</small></label>
+    <textarea maxlength="240" id="note" rows="2" placeholder="哪句话影响了你的决定？请勿填写真实账户资料。">${esc(draft.note)}</textarea>
+    <button class="btn solid wide" id="submit" ${draft.value?"":"disabled"}>提交判断，查看依据</button>
+    <small class="hint">本轮提交后保留第一判断，不会确认收款。</small>`;
+}
+function record(r){
+  const draft=drafts.get(r.job);
+  if(!draft||!Object.hasOwn(choice,draft.value)||decisions.has(r.job)) return;
+  decisions.set(r.job,Object.freeze({value:draft.value,note:draft.note.trim().slice(0,240)}));
+  drafts.delete(r.job);
+  progress();
+  reveal(r);
+  $("decision").focus({preventScroll:true});
+  $("decision").scrollIntoView({block:"nearest"});
+}
+function reveal(r){
+  const own=decisions.get(r.job);
+  if (!own) return;
+  const key=feedback().answers[r.job], equal=own.value===key.state;
+  $("decision").innerHTML=`<div class="eyebrow">已保留第一判断</div>
+    <h2 id="choiceTitle" class="${equal?"ok":"different"}">${equal?"你的判断与预设一致":"你的判断与预设不同"}</h2>
+    <div class="verdict"><div><small>你的判断</small><b>${choice[own.value]}</b></div>
+      <div><small>预设处理</small><b>${choice[key.state]}</b></div></div>
+    ${own.note?`<p class="my-note"><b>你的依据</b>　${esc(own.note)}</p>`:""}
+    <div class="explanation"><h3>预设通知分类 · ${labels[key.label]}</h3>
+      <p>${esc(key.why)}</p></div>
+    <small>这是虚构样例的标注依据。原始 V2 结果保持不变。</small>
+    <button id="next" class="btn solid wide">${complete()?"查看七笔汇总":"下一笔未复核任务"} →</button>`;
+}
+function pick(i,scroll=true){
+  if(i<0||i>=cases.length)return;
+  current=i;
+  const r=cases[i];
+  $("summary").hidden=true;$("grid").hidden=false;
+  locationFor(r.job);
+  progress();
+  evidence(r);
+  if(decisions.has(r.job))reveal(r);else promptFor(r);
+  if(scroll){
+    $("workspace").focus({preventScroll:true});
+    $("steps").scrollIntoView({block:"start"});
+  }
+}
+function next(){
+  if(complete()){showSummary();return;}
+  for(let n=1;n<=cases.length;n++){
+    const i=(current+n)%cases.length;
+    if(!decisions.has(cases[i].job)){pick(i);return;}
+  }
+}
+function summarize(items,judgments,proof){
+  const amounts=Object.fromEntries(units.map(unit=>[unit,{original:proof.original[unit],expected:proof.expected[unit],correct:0,missed:0,extra:0}]));
+  const counts={correct:0,missed:0,extra:0,held:0};
+  for(const r of items){
+    const entry=judgments.get(r.job);
+    if(!entry)throw new Error("尚未完成全部复核。");
+    const target=proof.answers[r.job].state==="MATCH";
+    const recommended=entry.value==="MATCH";
+    const kind=target?(recommended?"correct":"missed"):(recommended?"extra":"held");
+    counts[kind]++;
+    if(kind!=="held")amounts[r.unit][kind]+=r.due;
+  }
+  return {amounts,counts};
+}
+function showSummary(){
+  if(!complete())return;
+  current=-1;
+  locationFor("summary");
+  progress();
+  const proof=feedback(), {amounts,counts}=summarize(cases,decisions,proof);
+  const names=["币种","V2 相符","预设相符","V2 减预设","正确补列","仍漏选","误列"];
+  const cells=Object.entries(amounts).map(([unit,row])=>{
+    const values=[row.original,row.expected,row.original-row.expected,row.correct,row.missed,row.extra];
+    return `<tr><th scope="row">${unit}</th>${values.map((n,i)=>`<td data-field="${names[i+1]}" class="${i===3?"ok":(i===2||i>=4)&&n!==0?"different":""}">${money(n,unit)}</td>`).join("")}</tr>`;
+  }).join("");
+  $("grid").hidden=true;
+  $("summary").innerHTML=`<div class="between"><div><div class="eyebrow">本轮完成 · 7 / 7</div>
+      <h2 id="summaryTitle">${counts.correct+counts.held} 笔与预设一致</h2></div><button id="getCSV" class="btn solid">导出复核 CSV</button></div>
+    <p>V2 转交复核的这七笔里，4 笔原本应当相符，另 3 笔同额入账仍有疑点。若只按金额全部补列，就会额外列入 780 CNY 和 64 USD。</p>
+    <div class="metrics">
+      <div><small>找回原先漏选</small><b>${counts.correct} / ${counts.correct+counts.missed}</b></div>
+      <div><small>正确暂缓</small><b>${counts.held} / ${counts.held+counts.extra}</b></div>
+      <div><small>仍漏选</small><b>${counts.missed} 笔</b></div>
+      <div><small>误列</small><b>${counts.extra} 笔</b></div>
+    </div>
+    <h3>按币种核对模拟差额</h3>
+    <p>前三列金额来自原始 60 单，V2 列为相符 ${proof.v2Count} 笔，预设 ${proof.expectedCount} 笔。后三列只看本轮七笔，漏选和误列分开计算。</p>
+    <table><thead><tr>${names.map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>${cells}</tbody></table>
+    <small>不会改写 V2 结果，也不会把建议金额计入收入。此处按预设核分，不能据此推算真实业务准确率。</small>
+    <h3 class="details-title">逐笔回看</h3>
+    <div class="recap">${cases.map((r,i)=>{
+      const val=decisions.get(r.job).value, target=proof.answers[r.job].state;
+      return `<button data-index="${i}"><span><code>${r.job}</code> ${esc(r.title)}</span><span>${figure(r.due,r.unit)}</span>
+        <span>你的判断　${choice[val]}</span><span class="${val===target?"ok":"different"}">预设　${choice[target]} →</span></button>`;
+    }).join("")}</div>`;
+  $("summary").hidden=false;
+  $("summary").focus({preventScroll:true});
+  $("steps").scrollIntoView({block:"start"});
+}
+
+function csvCell(value){
+  let s=String(value??"").replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g," ");
+  if(/^[\s\p{Cf}]*[=+\-@＝＋－＠]/u.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+function csv(){
+  const answers=feedback().answers;
+  const rows=[["任务","标题","应收","币种","去重入账","流水号","V2 原始相符金额","V2 分类","V2 原判","V2 理由","复核建议","备注","预设处理","预设依据","一致性"]];
+  for(const r of cases){
+    const d=decisions.get(r.job);
+    if(!d)continue;
+    const key=answers[r.job];
+    rows.push([r.job,r.title,amount(r.due,r.unit),r.unit,amount(r.total,r.unit),
+      [...new Set(r.lines.map(p=>p.ref))].join(" | "),amount(r.matched,r.unit),r.signal,r.state,
+      r.reason,choice[d.value],d.note,choice[key.state],key.why,d.value===key.state?"一致":"不同"]);
+  }
+  return "\ufeff"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
+}
+function download(){
+  if(!decisions.size)return;
+  const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.href=url;a.download="receipt-review-"+decisions.size+".csv";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  notice(`已生成 ${decisions.size} 笔复核记录，不包含未提交的判断。`);
+}
+function updateDraft(e){
+  if(current<0||decisions.has(cases[current].job))return;
+  const job=cases[current].job;
+  const draft=drafts.get(job)||{value:"",note:""};
+  if(e.target.name==="verdict")draft.value=e.target.value;
+  else if(e.target.id==="note")draft.note=e.target.value;
+  else return;
+  if(draft.value||draft.note)drafts.set(job,draft);else drafts.delete(job);
+  $("submit").disabled=!draft.value;
+  $("restart").disabled=!decisions.size&&!drafts.size;
+}
+$("decision").addEventListener("input",updateDraft);
+$("decision").addEventListener("change",updateDraft);
+document.addEventListener("click",e=>{
+  const button=e.target.closest("button");
+  if(!button||button.disabled)return;
+  if(button.dataset.index!==undefined){pick(Number(button.dataset.index));return;}
+  switch(button.id){
+    case "submit":record(cases[current]);break;
+    case "next":next();break;
+    case "showSummary":showSummary();break;
+    case "export":case "getCSV":download();break;
+    case "copyCSV":
+      if(!decisions.size)return;
+      $("csvText").value=csv();
+      $("copyPanel").showModal();
+      $("csvText").focus();
+      $("csvText").select();
+      break;
+    case "closeCopy":$("copyPanel").close();$("csvText").value="";break;
+    case "restart":$("reset").showModal();break;
+    case "cancel":$("reset").close();break;
+    case "resetConfirm":
+      $("reset").close();decisions.clear();drafts.clear();$("summary").innerHTML="";$("csvText").value="";
+      pick(0);notice("已清空本轮判断和备注。");break;
+  }
+});
+function navigate(scroll){
+  if(location.hash==="#summary"&&complete()){showSummary();return;}
+  const i=cases.findIndex(r=>"#"+r.job===location.hash);
+  pick(i===-1?0:i,scroll);
+}
+window.addEventListener("hashchange",()=>navigate(true));
+navigate(false);</script>
+</body>
+</html>

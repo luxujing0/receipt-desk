@@ -1,0 +1,40 @@
+{
+  "orders": [
+    {"job":"J01","title":"接口文档","unit":"CNY","due":12000},
+    {"job":"J02","title":"Webhook sample","unit":"USD","due":4500},
+    {"job":"J03","title":"运行报告","unit":"sats","due":1000},
+    {"job":"J04","title":"图标绘制","unit":"USDC","due":1800},
+    {"job":"J05","title":"产品本地化","unit":"CNY","due":29900},
+    {"job":"J06","title":"API integration","unit":"USD","due":6000},
+    {"job":"J07","title":"短音频转写","unit":"CNY","due":2500},
+    {"job":"J08","title":"Dataset cleanup","unit":"USD","due":7500},
+    {"job":"J09","title":"术语表续译","unit":"sats","due":2000},
+    {"job":"J10","title":"校对清单","unit":"USDC","due":3000},
+    {"job":"J11","title":"演示页面","unit":"CNY","due":16000},
+    {"job":"J12","title":"投放插图","unit":"CNY","due":16000},
+    {"job":"J13","title":"文档修订","unit":"sats","due":900},
+    {"job":"J14","title":"Import tool","unit":"USD","due":10000},
+    {"job":"J15","title":"字幕排版","unit":"USDC","due":750},
+    {"job":"J16","title":"表单校验","unit":"CNY","due":8800}
+  ],
+  "messages": [
+    {"id":"M01","job":"J01","at":"2026-12-20T09:10:00Z","text":"已收到，技术同事还在审核。"},
+    {"id":"M02","job":"J02","at":"2026-12-19T08:40:00Z","text":"Approved for payment. Finance will start the transfer on Monday."},
+    {"id":"M03","job":"J01","at":"2026-12-21T11:00:00Z","text":"验收通过了，120 元还没打款，周五统一处理。"},
+    {"id":"M04","job":"J02","at":"2026-12-21T09:32:00Z","text":"Update: we sent the full $45 today. Check your account."},
+    {"id":"M05","job":"J03","at":"2026-12-21T10:00:00Z","text":"提交成功，奖励是 1,000 聪，需等待评审决定。"},
+    {"id":"M06","job":"J04","at":"2026-12-21T10:05:00Z","text":"这套图标的 18 USDC 已经转出，请查收。"},
+    {"id":"M07","job":"J05","at":"2026-12-21T10:30:00Z","text":"两笔都已汇出，99 元加 200 元，一共 299 元。"},
+    {"id":"M08","job":"J06","at":"2026-12-21T11:11:00Z","text":"The $60 transfer went out yesterday. I've attached the payment slip."},
+    {"id":"M09","job":"J07","at":"2026-12-21T12:00:00Z","text":"感谢试稿。该任务最终未通过验收，按约定不结算。"},
+    {"id":"M10","job":"J08","at":"2026-12-21T12:05:00Z","text":"Payment sent in full, USD 75. Please confirm the amount credited."},
+    {"id":"M11","job":"J09","at":"2026-12-21T13:00:00Z","text":"已支付本次续译的 2,000 聪，回执见附件。"},
+    {"id":"M12","job":"J10","at":"2026-12-21T13:05:00Z","text":"“已付款”是上个月那张截图的标题。这次这笔到底什么状态？"},
+    {"id":"M13","job":"J11","at":"2026-12-21T14:00:00Z","text":"演示页面的 160 元已转账，流水号见图。"},
+    {"id":"M14","job":"J12","at":"2026-12-21T14:02:00Z","text":"插图已验收，付款排在下周。"},
+    {"id":"M15","job":"J13","at":"2026-12-21T14:05:00Z","text":"上条说已支付，但银行刚刚冲正，后续安排待确认。"},
+    {"id":"M16","job":"J14","at":"2026-12-21T14:18:00Z","text":"Paid? No. We accepted your work but have not released the funds yet."},
+    {"id":"M17","job":"J15","at":"2026-12-21T15:16:00Z","text":"7.50 USDC 的排版费用刚已转出。"},
+    {"id":"M18","job":"J16","at":"2026-12-21T16:01:00Z","text":"我们这边显示 88 元已经付出，请你确认。"}
+  ]
+}

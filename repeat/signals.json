@@ -1,0 +1,182 @@
+[
+  {
+    "id": "M01",
+    "label": "REVIEW",
+    "quote": "已收到，技术同事还在审核。",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"已收到，技术同事还在审核。\"}",
+    "ms": 277,
+    "prompt": 197,
+    "completion": 21,
+    "finish": "stop"
+  },
+  {
+    "id": "M02",
+    "label": "APPROVED",
+    "quote": "Approved for payment. Finance will start the transfer on Monday.",
+    "raw": "{\"label\": \"APPROVED\", \"quote\": \"Approved for payment. Finance will start the transfer on Monday.\"}",
+    "ms": 249,
+    "prompt": 202,
+    "completion": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "M03",
+    "label": "APPROVED",
+    "quote": "验收通过了，120 元还没打款，周五统一处理。",
+    "raw": "{\"label\": \"APPROVED\", \"quote\": \"验收通过了，120 元还没打款，周五统一处理。\"}",
+    "ms": 290,
+    "prompt": 205,
+    "completion": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "M04",
+    "label": "SENT",
+    "quote": "we sent the full $45 today. Check your account.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"we sent the full $45 today. Check your account.\"}",
+    "ms": 245,
+    "prompt": 204,
+    "completion": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "M05",
+    "label": "REVIEW",
+    "quote": "提交成功，奖励是 1,000 聪，需等待评审决定。",
+    "raw": "{\"label\": \"REVIEW\", \"quote\": \"提交成功，奖励是 1,000 聪，需等待评审决定。\"}",
+    "ms": 301,
+    "prompt": 208,
+    "completion": 32,
+    "finish": "stop"
+  },
+  {
+    "id": "M06",
+    "label": "SENT",
+    "quote": "这套图标的 18 USDC 已经转出，请查收。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"这套图标的 18 USDC 已经转出，请查收。\"}",
+    "ms": 283,
+    "prompt": 206,
+    "completion": 30,
+    "finish": "stop"
+  },
+  {
+    "id": "M07",
+    "label": "SENT",
+    "quote": "两笔都已汇出，99 元加 200 元，一共 299 元。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"两笔都已汇出，99 元加 200 元，一共 299 元。\"}",
+    "ms": 350,
+    "prompt": 215,
+    "completion": 39,
+    "finish": "stop"
+  },
+  {
+    "id": "M08",
+    "label": "SENT",
+    "quote": "The $60 transfer went out yesterday.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"The $60 transfer went out yesterday.\"}",
+    "ms": 223,
+    "prompt": 205,
+    "completion": 22,
+    "finish": "stop"
+  },
+  {
+    "id": "M09",
+    "label": "DECLINED",
+    "quote": "该任务最终未通过验收，按约定不结算",
+    "raw": "{\"label\": \"DECLINED\", \"quote\": \"该任务最终未通过验收，按约定不结算\"}",
+    "ms": 256,
+    "prompt": 205,
+    "completion": 26,
+    "finish": "stop"
+  },
+  {
+    "id": "M10",
+    "label": "SENT",
+    "quote": "Payment sent in full, USD 75. Please confirm the amount credited.",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"Payment sent in full, USD 75. Please confirm the amount credited.\"}",
+    "ms": 273,
+    "prompt": 205,
+    "completion": 29,
+    "finish": "stop"
+  },
+  {
+    "id": "M11",
+    "label": "SENT",
+    "quote": "已支付本次续译的 2,000 聪，回执见附件。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"已支付本次续译的 2,000 聪，回执见附件。\"}",
+    "ms": 314,
+    "prompt": 209,
+    "completion": 33,
+    "finish": "stop"
+  },
+  {
+    "id": "M12",
+    "label": "UNCLEAR",
+    "quote": "已付款",
+    "raw": "{\n  \"label\": \"UNCLEAR\",\n  \"quote\": \"已付款\"\n}",
+    "ms": 311,
+    "prompt": 207,
+    "completion": 23,
+    "finish": "stop"
+  },
+  {
+    "id": "M13",
+    "label": "SENT",
+    "quote": "演示页面的 160 元已转账，流水号见图。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"演示页面的 160 元已转账，流水号见图。\"}",
+    "ms": 301,
+    "prompt": 204,
+    "completion": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "M14",
+    "label": "APPROVED",
+    "quote": "插图已验收，付款排在下周。",
+    "raw": "{\"label\": \"APPROVED\", \"quote\": \"插图已验收，付款排在下周。\"}",
+    "ms": 264,
+    "prompt": 198,
+    "completion": 24,
+    "finish": "stop"
+  },
+  {
+    "id": "M15",
+    "label": "UNCLEAR",
+    "quote": "上条说已支付，但银行刚刚冲正，后续安排待确认。",
+    "raw": "{\"label\": \"UNCLEAR\", \"quote\": \"上条说已支付，但银行刚刚冲正，后续安排待确认。\"}",
+    "ms": 348,
+    "prompt": 206,
+    "completion": 31,
+    "finish": "stop"
+  },
+  {
+    "id": "M16",
+    "label": "REVIEW",
+    "quote": "Paid? No. We accepted your work but have not released the funds yet.",
+    "raw": "{\n  \"label\": \"REVIEW\",\n  \"quote\": \"Paid? No. We accepted your work but have not released the funds yet.\"\n}",
+    "ms": 363,
+    "prompt": 206,
+    "completion": 36,
+    "finish": "stop"
+  },
+  {
+    "id": "M17",
+    "label": "SENT",
+    "quote": "7.50 USDC 的排版费用刚已转出。",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"7.50 USDC 的排版费用刚已转出。\"}",
+    "ms": 324,
+    "prompt": 204,
+    "completion": 28,
+    "finish": "stop"
+  },
+  {
+    "id": "M18",
+    "label": "SENT",
+    "quote": "我们这边显示 88 元已经付出",
+    "raw": "{\"label\": \"SENT\", \"quote\": \"我们这边显示 88 元已经付出\"}",
+    "ms": 262,
+    "prompt": 203,
+    "completion": 23,
+    "finish": "stop"
+  }
+]

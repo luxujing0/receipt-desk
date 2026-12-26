@@ -1,0 +1,16 @@
+{
+  "labels": {
+    "M01":"REVIEW","M02":"APPROVED","M03":"APPROVED","M04":"SENT","M05":"REVIEW",
+    "M06":"SENT","M07":"SENT","M08":"SENT","M09":"DECLINED","M10":"SENT",
+    "M11":"SENT","M12":"UNCLEAR","M13":"SENT","M14":"APPROVED","M15":"UNCLEAR",
+    "M16":"APPROVED","M17":"SENT","M18":"SENT"
+  },
+  "routes": {
+    "J01":"WAIT","J02":"MATCH","J03":"WAIT","J04":"REVIEW","J05":"MATCH","J06":"REVIEW",
+    "J07":"CLOSED","J08":"REVIEW","J09":"MATCH","J10":"REVIEW","J11":"REVIEW","J12":"REVIEW",
+    "J13":"REVIEW","J14":"REVIEW","J15":"MATCH","J16":"REVIEW"
+  },
+  "matched_minor": {"J02":4500,"J05":29900,"J09":2000,"J15":750},
+  "totals": {"CNY":29900,"USD":4500,"USDC":750,"sats":2000},
+  "duplicates": 1
+}

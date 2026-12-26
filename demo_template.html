@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Receipt Desk · 回款核对台</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6fa;--text:#172744;--muted:#5e6c85;--border:#dce3ef;--line:#e9eef6;--blue:#254fba;--teal:#08785e;--amber:#975012;--mono:'Cascadia Code',Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+a,button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a{text-decoration:none}button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #88adff;outline-offset:2px}
+.wrap{width:min(1220px,93vw);margin:auto}header{background:#fff;border-bottom:1px solid var(--border)}header .wrap,.brand,.top,.tools,.tally,.actions,.head,.pair,.money,.flow-title,.switch,.evidence,.switches{display:flex;align-items:center}
+header .wrap,.top,.head,.pair,.flow-title,.money{justify-content:space-between}header .wrap{min-height:66px;gap:20px}
+.brand{gap:10px;font-size:19px;letter-spacing:-.5px;font-weight:720}.brand svg{width:32px}.tag{display:inline-flex;align-items:center;gap:6px;color:#4f6480;font-size:12px;font-weight:550}
+.tag i{width:7px;height:7px;border-radius:50%;background:#0c9170}.brand b{color:#8190aa;font-size:13px;font-weight:500;letter-spacing:.3px;margin-left:10px}
+.actions{gap:20px}.download,.ghost{font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:9px;font-size:13px}.download{color:white;background:var(--blue)}.download:hover{background:#153989}
+.ghost{border:1px solid #ced8e9;color:var(--blue);background:white}.ghost:hover{border-color:var(--blue)}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.9px}h2{font-size:18px}h3{font-size:15px}.muted,small,.meta{color:var(--muted)}small{font-size:12px}
+.top{margin:26px 0 19px;gap:20px}.top p{margin-top:4px;color:var(--muted)}.panel,.tally{background:white;border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 4px #1a345405}
+.tally{gap:0;margin:0 0 18px;padding:16px 21px}.tally .lead{flex:1.15;padding-right:17px}.lead strong{font-size:16px}.tally .currency{border-left:1px solid var(--line);flex:1;padding:1px 0 1px 26px}.currency b{display:block;font-size:22px;line-height:1.28;letter-spacing:-.6px}.currency small{font-weight:650}
+.columns{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.09fr);gap:18px;align-items:start}.columns>.panel{min-width:0;overflow:hidden}
+.tools,.switches{gap:9px;padding:16px 18px 0}.tools{justify-content:space-between}.tools input{width:172px;max-width:45%;padding:7px 11px;border:1px solid var(--border);border-radius:8px;font-size:13px}
+.switches{margin-bottom:14px;flex-wrap:wrap;gap:5px}.switch{letter-spacing:-.1px;border-radius:7px;gap:6px;padding:6px 9px;font-size:13px;color:#52617b}
+.switch span{font-size:12px;color:inherit;font-weight:650}.switch:hover{background:#f4f6fb}.switch[aria-pressed=true]{color:#2448b1;background:#e9efff;font-weight:650}
+.list{max-height:490px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad4e4 white;border-top:1px solid var(--line)}
+.item{width:100%;display:grid;grid-template-columns:1fr auto auto;align-items:center;text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);gap:14px;position:relative}.item:last-child{border-bottom:0}.item:hover{background:#f8faff}.item[aria-pressed=true]{background:#eef3ff}.item[aria-pressed=true]:before{content:'';position:absolute;left:0;top:0;height:100%;width:3px;background:var(--blue)}
+.name{min-width:0}.name b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}.item small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;margin-top:2px}.item strong{font-size:14px;text-align:right}.item strong small{font-size:11px;font-weight:550}
+.id{font:12px var(--mono);color:#65748c}.pill,.state{background:#edf1f6;color:#56657b;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;display:inline-block;padding:3px 8px}.MATCH{color:var(--teal);background:#ddf5ee}.WAIT{color:#3150b6;background:#eaf0ff}.REVIEW{color:var(--amber);background:#fff0d9}
+.case{padding:20px 24px 18px}.head{gap:10px}.head h2{font-size:20px}.money{padding:14px 0;border:1px solid var(--line);background:#f9fbfe;border-radius:10px;margin:14px 0 18px}.money>div{flex:1;padding-left:16px}.money>div+div{border-left:1px solid var(--border)}.money strong{display:block;font-size:20px;letter-spacing:-.5px}.money strong small{margin-left:4px}
+.step{display:grid;grid-template-columns:25px minmax(0,1fr);gap:10px;position:relative;padding-bottom:18px}.step:last-child{padding-bottom:0}.step:not(:last-child):before{position:absolute;content:'';top:20px;bottom:0;left:11px;width:1px;background:var(--border)}
+.n{display:grid;place-items:center;position:relative;background:#e9efff;color:var(--blue);border-radius:50%;height:24px;width:24px;font:bold 12px var(--mono)}.flow-title{gap:6px;flex-wrap:wrap;margin-bottom:7px}.flow-title small{text-align:right}
+.quote{background:#f6f8fc;padding:10px 13px;border-radius:8px;color:#344562;font-size:14px;line-height:1.75;overflow-wrap:anywhere}mark{background:#dbe7ff;color:#193e96;border-radius:3px}.meta{font-size:12px;line-height:1.6;margin-top:6px}.pair{gap:10px;padding:7px 0;flex-wrap:wrap}.pair+.pair{border-top:1px dashed var(--border)}.pair .id{min-width:65px}
+.focus{padding:12px 14px;border-radius:9px}.focus p{font-size:13px;margin-top:4px}.focus b{font-size:14px}.focus.CLOSED{background:#edf1f6}.case-foot{margin:16px -24px -18px;padding:13px 24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.pick{font:600 12px var(--mono);color:var(--blue)}.pick:hover{text-decoration:underline}.mini{margin:7px 0 0;display:block;font-size:12px;color:var(--blue);font-weight:600}
+#audit{margin:18px auto 0;padding:20px 23px;scroll-margin:16px}#audit>summary{font-weight:650;font-size:17px;cursor:pointer}#audit[open]>summary{margin-bottom:16px}.evidence{align-items:stretch;gap:12px;display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0}
+.evidence section{border:1px solid var(--border);border-radius:10px;padding:15px 16px}.evidence strong{display:block;font-size:21px;margin:3px 0}.evidence p{font-size:13px;color:var(--muted)}.auditline{color:#43516b;font-size:13px;margin-bottom:11px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;max-height:410px;overflow-y:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid var(--line)}th{background:#f5f8fc;position:sticky;top:0}td:nth-child(2){white-space:normal;min-width:235px}tr.issue{background:#fff7e8}pre{background:#f5f8fc;font:12px/1.6 var(--mono);border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:18px 0 32px;color:var(--muted);font-size:12px}.empty{text-align:center;padding:50px 16px;color:var(--muted)}
+@media(max-width:1010px){.columns{grid-template-columns:1fr 1.08fr}.case{padding:17px}.case-foot{margin:16px -17px -17px}.money>div{padding-left:10px}.money strong{font-size:17px}.item{gap:8px;padding:13px}.switches{padding-left:12px;padding-right:12px}.switch{padding:5px 7px}.tally .currency{padding-left:18px}}
+@media(max-width:820px){.columns{grid-template-columns:1fr}.list{max-height:285px}.tag,.brand b{display:none}.evidence{grid-template-columns:1fr}.wrap{width:92vw}.tally{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 16px;gap:10px}.tally .lead{grid-column:1/-1;display:flex;align-items:center;gap:12px}.tally .currency{padding-left:0;border:0}.currency b{font-size:18px}.top{margin:17px 0}.top .ghost{white-space:nowrap;padding:8px}.top h1{font-size:24px}.top p{font-size:12px}.tools input{width:156px}.case{scroll-margin:12px}}
+@media(max-width:470px){.brand{font-size:17px}.download{font-size:12px;padding:8px 12px}.top{align-items:start;gap:5px}.tally{grid-template-columns:repeat(2,1fr)}.tally .lead{gap:6px;justify-content:space-between;padding:0}.top h1{font-size:22px}.money .muted,.money small{font-size:11px}.money>div{padding-left:7px}.money strong{font-size:16px}.money strong small{display:block;margin:0}.case .head h2{font-size:17px}.case{padding:14px}.case-foot{margin:12px -14px -14px;padding:10px 14px}.step{gap:6px}.item small{font-size:11px}.tools{padding:12px 12px 0}#audit{padding:15px}.switches{padding-top:10px}}
+@media print{.tools,.switches,.ghost,.download,.case-foot,footer{display:none}.list,.scroll{max-height:none;overflow:visible}.item{padding:5px}.columns{display:block}.case{break-before:page}#audit{break-before:page}.wrap{width:100%}*{print-color-adjust:exact}}
+#trace{margin:18px auto 0;padding:20px 23px;scroll-margin:16px}#trace summary{font-size:17px;cursor:pointer;font-weight:650}
+.trace-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.trace-grid section{min-width:0}.trace-grid h3{margin-bottom:7px}
+.cells{margin:10px 0 13px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cells div{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}.cells b{display:block}
+@media(max-width:820px){.trace-grid{grid-template-columns:1fr;gap:4px}.cells{grid-template-columns:repeat(2,1fr)}#trace{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#254fba"/><path d="M12 10h16v21l-4-3-4 3-4-3-4 3z" stroke="#fff" fill="none" stroke-width="2" stroke-linejoin="round"/><path d="m16 19 3 3 6-7" fill="none" stroke="#82f0d1" stroke-width="2.6" stroke-linecap="round"/></svg>
+Receipt Desk <b>回款核对台</b></div>
+<div class="actions"><span class="tag"><i></i> 本地实测回放 · 虚构数据</span>
+<a href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,__BOOK__" download="receipt-desk.xlsx" class="download"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>下载核对表</a></div></div></header>
+<main class="wrap">
+<div class="top"><div><h1>回款复核队列</h1><p id="caption"></p></div><button class="ghost" id="auditJump">查看实测记录 ↓</button></div>
+<section class="tally" id="totals" aria-label="相符金额"></section>
+<div class="columns">
+<section class="panel"><div class="tools"><h2>任务明细</h2><input id="search" type="search" placeholder="搜索任务、币种…" aria-label="搜索任务、币种或流水号"></div>
+<div class="switches" id="switches"></div><div id="list" class="list"></div></section>
+<section id="case" class="panel case" aria-live="polite"></section></div>
+<details id="trace" class="panel"><summary>逐单追溯 · 通知、模型原文与 Excel 行</summary><div id="steps"></div></details>
+<details id="audit" class="panel"><summary>实测记录与逐项核验</summary><div id="proof"></div></details>
+<footer>只读演示 · 全部通知和银行流水均为虚构。相符金额仅供人工复核。页面离线可用，不访问账户，不发起交易，不写入实际账本。</footer>
+</main>
+<script type="application/json" id="dataset">__RUN__</script>
+<script>
+const $=s=>document.querySelector(s), D=JSON.parse($('#dataset').textContent), Q=D.queue, R=D.run, M=D.metrics;
+const states={ALL:'全部',REVIEW:'待复核',MATCH:'相符',WAIT:'待跟进',CLOSED:'已关闭'};
+const labels={REVIEW:'审核中',APPROVED:'已验收',SENT:'声称已付',DECLINED:'未通过',UNCLEAR:'无法确定'};
+const bank={CREDIT:'已入账',PENDING:'处理中',REVERSED:'已冲正',DEBIT:'已支出'};
+const fmt=(n,u)=>new Intl.NumberFormat('zh-CN',{minimumFractionDigits:u==='sats'?0:2,maximumFractionDigits:u==='sats'?0:2}).format(n/(u==='sats'?1:100));
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const highlight=r=>{const i=r.text.indexOf(r.quote);return !r.quote||i<0?e(r.text):e(r.text.slice(0,i))+'<mark>'+e(r.quote)+'</mark>'+e(r.text.slice(i+r.quote.length))};
+let selected='J04',state='ALL';
+$('#caption').textContent=Q.message_count+' 条通知 · '+Q.source_count+' 行模拟流水 · '+Q.duplicates+' 行重复已剔除';
+$('#totals').innerHTML='<div class="lead"><strong>相符金额</strong><br><small>模拟核对 · 不自动入账</small></div>'+Object.entries(Q.totals).map(([unit,n])=>'<div class="currency"><small>'+e(unit)+'</small><b>'+fmt(n,unit)+'</b></div>').join('');
+function selectJob(job){
+  selected=job;drawList();drawCase();
+  if(matchMedia('(max-width:820px)').matches) $('#case').scrollIntoView({block:'start'});
+}
+function drawList(){
+  const q=$('#search').value.trim().toLowerCase();
+  const all=Q.rows.filter(r=>[r.job,r.title,r.unit,r.text,...r.refs].join(' ').toLowerCase().includes(q));
+  $('#switches').innerHTML=Object.entries(states).map(([key,name])=>'<button class="switch" data-filter="'+key+'" aria-pressed="'+(state===key)+'">'+name+'<span>'+(key==='ALL'?all.length:all.filter(r=>r.state===key).length)+'</span></button>').join('');
+  const items=all.filter(r=>state==='ALL'||state===r.state);
+  if(!items.some(r=>r.job===selected))selected=items[0]?.job;
+  $('#list').innerHTML=items.map(r=>'<button class="item" data-job="'+e(r.job)+'" aria-pressed="'+(r.job===selected)+'"><div class="name"><b>'+e(r.title)+'</b><small>'+e(r.job)+' · '+e(r.reason)+'</small></div><strong>'+fmt(r.due,r.unit)+'<small>'+e(r.unit)+'</small></strong><span class="state '+e(r.state)+'">'+states[r.state]+'</span></button>').join('')||'<p class="empty">没有匹配的任务</p>';
+}
+const step=(n,title,info,body)=>'<div class="step"><div class="n">'+n+'</div><div><div class="flow-title"><h3>'+title+'</h3><small>'+info+'</small></div>'+body+'</div></div>';
+function drawCase(){
+  const r=Q.rows.find(x=>x.job===selected);
+  $('#trace').hidden=!r;
+  if(!r){$('#case').innerHTML='<p class="empty">换个关键词或重置筛选</p>';return}
+  const sig=D.signals.find(x=>x.id===r.message);
+  const raw=D.statement.filter(p=>r.refs.includes(p.ref));
+  const money=[['约定金额',r.due],['同币有效凭据',r.evidence],['相符金额',r.matched]].map(([label,n])=>'<div><small>'+label+'</small><strong>'+fmt(n,r.unit)+'<small>'+e(r.unit)+'</small></strong></div>').join('');
+  const table=raw.map((p,i)=>'<div class="pair"><span class="id">'+e(p.ref)+' / '+e(p.job)+'</span><b>'+fmt(p.amount,p.unit)+' '+e(p.unit)+'</b><span class="pill">'+(raw.slice(0,i).some(x=>JSON.stringify(x)===JSON.stringify(p))?'重复 · 已剔除':bank[p.status])+'</span></div>').join('')||'<p class="muted">独立流水中没有对应记录。</p>';
+  const header='<div class="head"><h2><span class="id">'+e(r.job)+'</span>　'+e(r.title)+'</h2><span class="state '+e(r.state)+'">'+states[r.state]+'</span></div><div class="money">'+money+'</div>';
+  const predicted=step(1,'查看最近通知',e(r.message)+' · Spark 1.7B · '+sig.ms+' ms','<p class="quote">'+highlight(r)+'</p><div class="meta">模型判断　<b>'+labels[sig.label]+'</b>　·　'+(r.grounded?'摘录已与原文匹配':'证据无效，转人工核查')+'</div>');
+  const evidence=step(2,'比对独立流水',raw.length+' 行原始凭据',table);
+  const decision=step(3,'处理建议','需人工确认','<div class="focus '+e(r.state)+'"><b>'+e(r.reason)+'</b><p>'+e(r.action)+'</p></div>');
+  $('#case').innerHTML=header+predicted+evidence+decision+'<div class="case-foot"><button id="openTrace" class="pick">查看实测原文 ↓</button>'+[['J04','币种错误'],['J02','重复导入'],['J05','分笔到账'],['J11','流水冲突']].map(([id,name])=>'<button class="pick" data-pick="'+id+'">'+id+' '+name+'</button>').join('')+'</div>';
+  const sheet=D.sheet[r.job], cols=['任务编号','任务','币种','约定金额','同币凭据','相符金额','处理状态','核对依据','凭据编号','通知判断'];
+  const history=D.inbox.messages.filter(m=>m.job===r.job).map(m=>'<p class="auditline"><b>'+e(m.id)+'　'+e(m.at)+'　</b>'+e(m.text)+'</p>').join('');
+  const cells=sheet.values.map((v,i)=>'<div><small>'+cols[i]+'</small><b>'+e(i>=3&&i<=5?fmt(Math.round(Number(v)*(r.unit==='sats'?1:100)),r.unit):v)+'</b></div>').join('');
+  $('#trace summary').textContent='追溯 '+r.job+' · 通知、模型原文与 Excel 第 '+sheet.row+' 行';
+  $('#steps').innerHTML='<div class="trace-grid"><section><h3>01　原始通知与流水</h3>'+history+'<pre>'+e(JSON.stringify(raw,null,2))+'</pre></section>'+
+    '<section><h3>02　本地 Spark 输出 · '+e(sig.id)+'</h3><p class="auditline">Spark-X2.6-1.7B · Q4_K_M · '+e(sig.ms)+' ms</p><pre>'+e(sig.raw||'（空响应）')+'</pre>'+
+    '<h3>03　SparkACEHarness 执行记录</h3><p class="auditline">错误文件名 wrong.csv 在读写前被拒绝。指定正确文件名后，执行 compare 用时 '+e(R.executionMs)+' ms。</p>'+
+    '<pre>'+e(R.refused.error+' → '+R.receipt.operation+'\n读取  '+Object.keys(R.receipt.inputs).join(' · ')+'\n写出  '+Object.keys(R.receipt.outputs).join(' · ')+'\n原件修改  '+R.receipt.mutations+' 份')+'</pre></section></div>'+
+    '<h3>04　从 receipt-desk.xlsx 重新读取 · 核对明细 · 第 '+sheet.row+' 行</h3><div class="cells">'+cells+'</div>'+
+    '<p class="auditline">预设结果为「'+states[D.expected.routes[r.job]]+'」，工作簿显示「'+e(sheet.values[6])+'」。完整工作簿可从页面顶部下载。</p>';
+}
+function drawProof(){
+ const card=(title,value,note)=>'<section><small>'+title+'</small><strong>'+value+'</strong><p>'+note+'</p></section>';
+ const evidence=card('通知分类正确', (M.messages-M.label_errors.length)+' / '+M.messages,'格式无效 '+M.format_errors.length+' 条，摘录不匹配 '+M.unsupported_quotes.length+' 条。')+
+  card('任务分流正确',(M.jobs-M.route_errors.length)+' / '+M.jobs,'按预设答案逐单核对，误标相符 '+M.unsafe_matches.length+' 项。')+
+  card('单条请求中位耗时',M.median_ms+' ms','按顺序发送，P95 为 '+M.p95_ms+' ms。加载模型另计 '+R.startupMs+' ms。');
+ const rows=D.signals.map(s=>{const msg=D.inbox.messages.find(m=>m.id===s.id);const ok=!M.label_errors.includes(s.id),quoted=!M.unsupported_quotes.includes(s.id);
+   return '<tr class="'+(ok&&quoted?'':'issue')+'"><td>'+e(s.id)+'</td><td>'+e(msg.text)+'</td><td>'+(M.format_errors.includes(s.id)?'格式无效':labels[s.label])+'</td><td>'+labels[D.expected.labels[s.id]]+'</td><td>'+(quoted?'匹配':'复核')+'</td><td>'+e(s.ms)+' ms</td></tr>'}).join('');
+ $('#proof').innerHTML='<div class="evidence">'+evidence+'</div><p class="auditline">在最新通知中，模型将 '+M.seen_as_sent.length+' 项判为“声称已付”。核对独立流水后，'+M.protected.length+' 项没有计入相符金额（'+e(M.protected.join('、'))+'）。只统计虚构样例，不能据此预测其他数据表现。</p>'+
+ '<h3>模型输出与预设答案</h3><div class="scroll"><table><thead><tr><th>编号</th><th>通知原文</th><th>预测</th><th>预设</th><th>摘录</th><th>耗时</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+ '<h3>交付检查</h3><p class="auditline">SparkACEHarness 先拒绝了错误的文件名 wrong.csv，未授权读写。修正参数后读取 3 份输入，写出工作簿与复核清单。原始文件改动 '+R.receipt.mutations+' 份。核验程序重新打开工作簿，逐项比对金额、摘录、处理状态与分币种汇总。</p>'+
+ '<p class="auditline">'+e(R.model)+' · Q4_K_M · '+e(R.runtime.backend)+' · '+e(R.host)+' · '+e(R.system)+'</p>'+
+ '<details><summary>查看运行参数与文件校验值</summary><pre>'+e(JSON.stringify(R,null,2))+'</pre></details>';
+}
+$('#search').addEventListener('input',()=>{drawList();drawCase();$('#list').scrollTop=0});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.job) selectJob(b.dataset.job);
+ if(b.dataset.pick){state='ALL';$('#search').value='';selectJob(b.dataset.pick);const cur=$('#list [aria-pressed=true]');if(cur)$('#list').scrollTop=cur.offsetTop-$('#list').offsetTop-60}
+ if(b.dataset.filter){state=b.dataset.filter;drawList();drawCase();$('#list').scrollTop=0}
+ if(b.id==='auditJump'){$('#audit').open=true;$('#audit').scrollIntoView({block:'start'})}
+ if(b.id==='openTrace'){$('#trace').open=true;$('#trace').scrollIntoView({block:'start'})}
+});
+drawList();drawCase();drawProof();
+</script>
+</body>
+</html>
