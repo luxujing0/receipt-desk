@@ -14,7 +14,18 @@ button{font-weight:600;cursor:pointer}button:hover:enabled{border-color:#007666;
 :focus-visible{outline:3px solid #1694bd;outline-offset:3px}main{width:min(1100px,94%);margin:auto;padding:22px 0 34px}
 header,.bar,.tagrow,.paging,.task,.note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{padding-bottom:20px;font-size:14px;color:var(--muted)}header b{color:var(--ink);font-size:20px;letter-spacing:-.6px}
-.hero{background:#083f3c;color:white;padding:24px 30px;border-radius:16px}.hero p{font-size:14px;color:#cfede4}.hero button{background:#aeeacb;color:#043e35;border:none;padding:12px 18px}
+.hero{background:#083f3c;color:white;padding:22px 26px;border-radius:16px}.hero p{font-size:14px;color:#cfede4}.hero button{background:#aeeacb;color:#043e35;border:none;padding:10px 16px}
+.tools,.lanes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools button+button{background:#165954;color:white;border:1px solid #5d968d}
+.tools button:hover:enabled{background:#dbf9eb;color:#043e35}.lanes{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 8px}
+.lanes button{text-align:left;padding:12px 16px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:12px}
+.lanes strong{font-size:22px;line-height:1.3}.lanes button[aria-pressed=true]{background:#def5ec;border-color:#429d83;color:var(--ink)}
+#trace{display:block;margin:0 2px}#lines{padding:0;list-style:none;margin:8px 0 4px}#lines li{font-size:14px;border-left:3px solid #77b8a3;background:#f1f8f5;margin:4px 0;padding:7px 10px;overflow-wrap:anywhere}
+#compare{border:0;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:3px 2px;min-height:34px;text-align:left}
+#alternative{font-size:14px;padding:10px 14px;border:1px solid #bdd4e2;border-radius:8px;background:#f1f8fb;color:#244d65;margin-top:10px}
+#lines li.warn{background:#fff5e6;border-color:#df9b31;color:#724600}
+#opinionbox{margin-bottom:12px}#opinion{display:block;width:100%;margin:6px 0 2px}
+#preview{padding:13px 16px;border:1px solid #dfb675;color:#694b1c;background:#fff8e9;border-radius:12px;font-size:14px;margin:12px 0}
+#preview p{margin-bottom:8px}#feedback:empty{display:none}
 h1{font-size:27px;letter-spacing:-.6px}h2{font-size:22px;line-height:1.4;margin:12px 0 18px;overflow-wrap:anywhere}h3,label{display:block;font-size:14px;font-weight:650}
 .bar{margin:18px 0 14px;font-size:14px}.filter{display:flex;gap:8px;flex:1;align-items:center}.filter input{flex:1;max-width:320px}.filter select{min-width:120px}
 .layout{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);align-items:start;gap:18px}
@@ -33,7 +44,9 @@ textarea{resize:vertical;width:100%;margin:7px 0;min-height:74px}#mark{backgroun
 [hidden]{display:none!important}
 @media(max-width:740px){
 main{padding:12px 0 22px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.hero,article{padding:16px}header{padding:0 3px 12px;gap:4px}header b{font-size:18px}
-.hero button{width:100%}h1{font-size:23px}h2{font-size:19px;margin-bottom:12px}.filter{flex-basis:100%}.filter input{max-width:none;width:0}.bar{gap:7px;margin:12px 0 8px}
+.tools{width:100%;display:grid;grid-template-columns:1fr 1fr}.hero button{width:100%;padding:8px 4px;font-size:13px}.tools button:first-child{grid-column:1/-1}
+.lanes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 6px}.lanes button{padding:7px 10px;font-size:13px}.lanes strong{font-size:18px}
+h1{font-size:23px}h2{font-size:19px;margin-bottom:12px}.filter{flex-basis:100%}.filter input{max-width:none;width:0}.bar{gap:7px;margin:12px 0 8px}
 #items{max-height:145px;overflow-y:auto;overscroll-behavior:auto}.job{padding:8px 10px}.job b{margin:1px 0}.paging{padding-top:6px;margin-top:6px}
 dl{grid-template-columns:1fr;padding:9px 12px;gap:4px}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}dd{font-size:15px;text-align:right}
 .note button{width:100%}.tagrow{gap:6px}.note{gap:8px}.note small{font-size:12px}}
@@ -43,11 +56,26 @@ dl{grid-template-columns:1fr;padding:9px 12px;gap:4px}dl div{display:flex;align-
 <main>
 <header><b>Receipt Desk</b><span id="source"></span></header>
 <div class="hero task"><div><h1>回款跟进表</h1><p>虚构样例 · 只记录跟进进度，不发消息，不确认收款。</p></div>
-<button type="button" id="download">导出全部 CSV ↓</button></div>
+<div class="tools">
+<button type="button" id="save">保存进度 ↓</button>
+<button type="button" id="load">恢复进度</button>
+<button type="button" id="download">导出全部 CSV ↓</button>
+<input type="file" accept=".json,application/json" id="file" aria-label="选择进度文件" hidden>
+</div></div>
+<div id="preview" hidden><p id="summary"></p><button id="apply" type="button">用文件替换本页进度</button> <button id="cancel" type="button">取消</button></div>
+<p id="feedback" role="status"></p>
+<div class="lanes" aria-label="按跟进队列筛选">
+<button id="todo" type="button">全部待办<strong id="n-todo"></strong></button>
+<button id="priority" type="button">足额待复核<strong id="n-priority"></strong></button>
+<button id="blocked" type="button">足额但有异常<strong id="n-blocked"></strong></button>
+<button id="done" type="button">已跟进<strong id="n-done"></strong></button>
+</div>
+<small id="trace"></small>
+<button type="button" id="compare" hidden></button>
 <div class="bar">
 <div class="filter">
 <select autocomplete="off" id="filter" aria-label="按跟进进度筛选">
-<option value="todo">待办</option><option value="open">全部未跟进</option><option value="done">已跟进</option><option value="all">全部订单</option>
+<option value="todo">全部待办</option><option value="priority">足额待复核</option><option value="blocked">足额但有异常</option><option id="contrastOption" value="contrast" hidden>分流不同</option><option value="open">全部未跟进</option><option value="done">已跟进</option><option value="all">全部订单</option>
 </select>
 <input autocomplete="off" type="search" id="query" aria-label="搜索订单、标题或流水号" placeholder="订单、标题或流水号">
 </div>
@@ -69,33 +97,76 @@ dl{grid-template-columns:1fr;padding:9px 12px;gap:4px}dl div{display:flex;align-
 <div><dt>规则相符额</dt><dd id="matched"></dd></div>
 </dl>
 <small id="refs"></small>
+<ul id="lines" aria-label="逐条流水与状态"></ul>
 <small>相符额为零表示本次未匹配。所有金额均为模拟数据，不能据此认定到账或未到账。</small>
 <section><h3 id="signal"></h3><blockquote id="text"></blockquote><small id="info"></small></section>
-<section><h3>原始核对结果</h3><p id="reason"></p><p id="action"></p></section>
+<section><h3>原始核对结果</h3><p id="reason"></p><p id="action"></p><p id="alternative" hidden></p></section>
 <section>
+<div id="opinionbox" hidden>
+<label for="opinion">人工复核意见</label>
+<select autocomplete="off" id="opinion">
+<option value="">请先比对通知与逐条流水</option>
+<option value="check">建议核验归属后匹配</option>
+<option value="hold">仍需暂缓，先补凭据</option>
+</select>
+<small>写下依据再标记跟进。意见独立保留，原判和相符额不会变。</small>
+</div>
 <label for="notes">跟进备注</label>
 <textarea autocomplete="off" id="notes" rows="2" maxlength="500" placeholder="例如，周五再向付款方确认所属订单。请勿输入隐私信息。"></textarea>
-<div class="note"><small id="hint">仅在本页保留，刷新或关闭前请导出。</small><button id="mark" type="button">标为已跟进</button></div>
+<div class="note"><small id="hint">刷新前请保存进度，以便下次恢复。</small><button id="mark" type="button">标为已跟进</button></div>
+<p id="notice" role="status"></p>
 </section>
 </div>
 </article>
 </div>
-<p id="feedback" role="status"></p>
-<small>待办包括尚未跟进的待复核和待跟进订单。标记进度不改变原始分类、金额或流水。导出始终包含全部订单。</small>
-<noscript>需启用本地脚本，或直接打开同目录下的 followup.csv。</noscript>
+<small>「恢复进度」可读取本页保存的进度，或将七笔练习的意见带入空白订单。JSON 含订单号、意见和备注。请妥善保管，只恢复自己保存的同批文件。批次号用于防止误选，不能验证文件作者。CSV 始终包含全部订单，仅供查阅。</small>
+<noscript>此页面需要启用本地脚本。自行生成的批次也可直接打开输出文件夹内的 followup.csv。</noscript>
 </main>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 "use strict";
 const el = id => document.getElementById(id);
-const {columns,rows} = JSON.parse(el("data").textContent);
+const {columns,rows,audit,batch} = JSON.parse(el("data").textContent);
+const records = new Map(rows.map(row=>[row.job,row]));
+const lane = row => audit[row.job]?.lane || "";
+const opinions = new Map();
+const ledger = {CREDIT:"入账",PENDING:"处理中",REVERSED:"已冲正",DEBIT:"支出"};
 const states = {REVIEW:"待复核",WAIT:"待跟进",CLOSED:"已关闭",MATCH:"金额相符"};
 const labels = {REVIEW:"评审中",APPROVED:"已验收",SENT:"声称已付",DECLINED:"未通过",UNCLEAR:"不确定"};
 const done = new Set();
 const size = 6;
 let current, visible, page = 0;
 const pending = r => !done.has(r.job) && (r.state === "REVIEW" || r.state === "WAIT");
-const filters = {todo:pending,open:r=>!done.has(r.job),done:r=>done.has(r.job),all:()=>true};
+const filters = {todo:pending,open:r=>!done.has(r.job),done:r=>done.has(r.job),all:()=>true,
+  contrast:r=>!!audit[r.job]?.contrast,
+  priority:r=>pending(r)&&lane(r)==="priority",blocked:r=>pending(r)&&lane(r)==="blocked"};
+const lanes = ["todo","priority","blocked","done"];
+function explain(message) {
+  el("feedback").textContent = message;
+  el("notice").textContent = message;
+}
+function laneCounts() {
+  for (const key of lanes) {
+    el("n-"+key).textContent=String(rows.filter(filters[key]).length);
+    el(key).setAttribute("aria-pressed",String(key===el("filter").value));
+  }
+}
+function evidence(row) {
+  const list = el("lines");
+  list.replaceChildren();
+  for (const line of audit[row.job]?.lines || []) {
+    const li=document.createElement("li");
+    const warnings=[];
+    if (line.conflict) warnings.push("同号冲突");
+    if (line.unit!==row.unit) warnings.push("币种不符");
+    if (line.copies>1) warnings.push("原始记录 "+line.copies+" 行，去重展示");
+    if (line.conflict || line.unit!==row.unit || line.status!=="CREDIT") li.className="warn";
+    li.textContent=[line.ref,ledger[line.status],line.amount+" "+line.unit,...warnings].join(" · ");
+    list.append(li);
+  }
+  el("refs").hidden=!!list.children.length;
+  list.hidden=!list.children.length;
+}
 function select(row) {
   current = row;
   el("detail").hidden = !row;
@@ -108,12 +179,21 @@ function select(row) {
   el("state").textContent = states[row.state];
   el("state").dataset.state = row.state;
   el("refs").textContent = "流水号　" + (row.refs || "未见对应流水");
+  evidence(row);
+  const alternative=audit[row.job]?.contrast;
+  el("alternative").hidden=!alternative;
+  el("alternative").textContent=alternative ?
+    "关键词规则把同一通知判为「"+labels[alternative.label]+"」，会分到「"+states[alternative.route]+
+    "」。上方为 Spark 与流水核对后的原始分流，两者有分歧，需人工核实。" : "";
+  el("opinionbox").hidden = lane(row)!=="priority";
+  el("opinion").value = opinions.get(row.job) || "";
   el("signal").textContent = "最新通知 · " + labels[row.signal];
   el("info").textContent = row.message + "　" + row.at;
   el("notes").value = row.notes;
   el("mark").textContent = done.has(row.job) ? "撤销已跟进" : "标为已跟进";
 }
 function list(preferred) {
+  laneCounts();
   const query = el("query").value.toLowerCase().trim();
   const match = filters[el("filter").value];
   visible = rows.filter(r=>match(r) && [r.job,r.title,r.refs].some(s=>s.toLowerCase().includes(query)));
@@ -128,7 +208,8 @@ function list(preferred) {
     button.type = "button";
     button.dataset.job = row.job;
     line.className = "tagrow";
-    line.textContent = row.job + "　" + states[row.state] + (done.has(row.job) ? " · 已跟进" : "");
+    const state=lane(row)==="priority"?"足额待复核":lane(row)==="blocked"?"足额但有异常":states[row.state];
+    line.textContent = row.job + "　" + state + (done.has(row.job) ? " · 已跟进" : "");
     title.textContent = row.title;
     button.append(line,title);
     button.onclick = () => select(row);
@@ -146,40 +227,211 @@ function csvCell(value) {
   return '"' + safe.replaceAll('"','""') + '"';
 }
 function exportCSV() {
-  const lines = [[...columns,"followed_up"]];
-  for (const r of rows) lines.push([...columns.map(k=>r[k]),done.has(r.job) ? "yes" : "no"]);
+  const lines = [[...columns,"review_action","followed_up"]];
+  for (const r of rows) lines.push([...columns.map(k=>r[k]),opinions.get(r.job)||"",done.has(r.job) ? "yes" : "no"]);
   return "\ufeff" + lines.map(line=>line.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
+function focusJob(row) {
+  el("filter").value="all";
+  el("query").value="";
+  page=Math.floor(rows.indexOf(row)/size);
+  list(row);
+}
+function editing() {
+  const invalidated=cancelImport();
+  if (done.delete(current.job)) {
+    focusJob(current);
+    explain("已修改，原跟进标记已撤销。请核对后重新标记。" + invalidated);
+  } else if (invalidated) explain(invalidated);
+  else el("notice").textContent="已保留在本页。请保存进度再离开。";
+}
+el("opinion").onchange = () => {
+  if (lane(current)!=="priority") return;
+  opinions.set(current.job,el("opinion").value);
+  editing();
+};
 el("notes").oninput = () => {
   current.notes = el("notes").value;
-  el("feedback").textContent = "备注已留在本页，请导出保存。";
+  editing();
 };
 el("mark").onclick = () => {
   const id = current.job;
   const wasDone = done.has(id);
+  if (!wasDone && lane(current)==="priority") {
+    if (!opinions.get(id)) return explain("请先选择复核意见。");
+    if (!current.notes.trim()) return explain("请写下依据，方便下一班复核。");
+  }
   if (wasDone) done.delete(id); else done.add(id);
-  el("feedback").textContent = id + (wasDone ? " 已撤销跟进标记。" : " 已标记，可在「已跟进」中撤销。");
+  explain(id + (wasDone ? " 已撤销跟进标记。" : " 已标记，可在「已跟进」中撤销。") + cancelImport());
   const index = visible.indexOf(current);
   list(filters[el("filter").value](current) ? current : visible[index+1] || visible[index-1]);
 };
 el("prev").onclick = () => { page--; list(); };
 el("next").onclick = () => { page++; list(); };
 el("filter").onchange = el("query").oninput = () => { page = 0; list(); };
+for (const key of lanes) el(key).onclick=()=>{
+  el("query").value="";
+  el("filter").value=key;
+  page=0;
+  list();
+};
 el("reset").onclick = () => { el("query").value = ""; el("filter").value = "all"; page = 0; list(); };
-el("download").onclick = () => {
-  const url = URL.createObjectURL(new Blob([exportCSV()],{type:"text/csv;charset=utf-8"}));
+function download(data,type,name) {
+  const url = URL.createObjectURL(new Blob([data],{type}));
   const a = document.createElement("a");
   a.href = url;
-  a.download = "followup-reviewed.csv";
+  a.download = name;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  el("feedback").textContent = "已请求导出全部 " + rows.length + " 单。请确认下载成功后再离开。";
+}
+el("download").onclick = () => {
+  download(exportCSV(),"text/csv;charset=utf-8","followup-reviewed.csv");
+  explain("已请求导出全部 " + rows.length + " 单。CSV 供查阅，续办请另存进度。");
 };
-el("source").textContent = rows[0].source === "manual" ? "人工标签 · 未运行模型" : "本地 Spark V2 · 通知分类";
+const schema="receipt-desk.progress.v1";
+const draftSchema="receipt-desk.review.v1";
+function snapshot() {
+  const items=[];
+  for (const {job,notes} of rows) {
+    const opinion=opinions.get(job)||"";
+    if (notes || opinion || done.has(job)) items.push({job,notes,opinion,done:done.has(job)});
+  }
+  return {schema,batch,focus:current?.job??null,items};
+}
+function exact(obj,keys) {
+  return obj && typeof obj==="object" && !Array.isArray(obj) &&
+    Object.keys(obj).length===keys.length && keys.every(key=>Object.hasOwn(obj,key));
+}
+function parseProgress(text) {
+  const file=JSON.parse(text);
+  const draft=file?.schema===draftSchema;
+  const fields=draft?["schema","batch","items"]:["schema","batch","focus","items"];
+  if (!exact(file,fields) || file.batch!==batch ||
+      (!draft && (file.schema!==schema || (file.focus!==null&&!records.has(file.focus)))) ||
+      !Array.isArray(file.items) || file.items.length>rows.length) throw Error("batch");
+  if (draft && (!file.items.length || file.items.length>7)) throw Error("selection");
+  const itemFields=draft?["job","notes","opinion"]:["job","done","notes","opinion"];
+  const seen=new Set();
+  for (const row of file.items) {
+    if (!exact(row,itemFields) || !records.has(row.job) || seen.has(row.job) ||
+        (!draft && typeof row.done!=="boolean") || typeof row.notes!=="string" ||
+        row.notes.length>500 || row.notes.includes("\0") ||
+        !["","check","hold"].includes(row.opinion)) throw Error("item");
+    const priority=lane(records.get(row.job))==="priority";
+    if ((draft&&!row.opinion) || (row.opinion&&!priority) ||
+        (row.done&&priority&&(!row.notes.trim()||!row.opinion)))
+      throw Error("opinion");
+    seen.add(row.job);
+  }
+  return file;
+}
+function unusedDrafts(file) {
+  return file.items.filter(({job})=>!(records.get(job).notes || opinions.get(job) || done.has(job)));
+}
+function restore(file) {
+  // Import into the separate review layer only, never into statement or model fields.
+  if (file.schema===draftSchema) {
+    const fresh=unusedDrafts(file);
+    for (const {job,opinion,notes} of fresh) {
+      opinions.set(job,opinion);
+      records.get(job).notes=notes;
+    }
+    if (fresh.length) focusJob(records.get(fresh[0].job));
+    explain("带入 "+fresh.length+" 笔练习意见。请核实依据，逐笔标记跟进。原判和金额未改变。");
+    return;
+  }
+  done.clear();
+  opinions.clear();
+  for (const row of rows) row.notes="";
+  for (const item of file.items) {
+    if (item.done) done.add(item.job);
+    if (item.opinion) opinions.set(item.job,item.opinion);
+    records.get(item.job).notes=item.notes;
+  }
+  if (file.focus) focusJob(records.get(file.focus));
+  else el("todo").onclick();
+  explain("已恢复 "+file.items.length+" 笔记录。原判和流水未改变。");
+}
+let waiting=null, ticket=0, reading=false;
+const shortBatch=batch.slice(0,12);
+function cancelImport() {
+  const active=waiting || reading;
+  ticket++;
+  reading=false;
+  waiting=null;
+  el("preview").hidden=true;
+  el("file").value="";
+  return active ? "本页有新修改。若要恢复，请重新预览进度文件。" : "";
+}
+el("save").onclick=()=>{
+  const data=JSON.stringify(snapshot(),null,2);
+  download(data,"application/json","receipt-progress-"+shortBatch+".json");
+  explain("已请求保存进度。请确认 JSON 下载成功，再关闭本页。");
+};
+el("load").onclick=()=>{cancelImport();el("file").click();};
+el("cancel").onclick=()=>{cancelImport();explain("已取消，原进度不变。");};
+el("apply").onclick=()=>{
+  if (!waiting || el("apply").disabled) return;
+  const approved=waiting;
+  cancelImport();
+  restore(approved);
+};
+el("file").onchange=async()=>{
+  const file=el("file").files[0];
+  cancelImport();
+  if (!file) return;
+  const request=ticket;
+  reading=true;
+  try {
+    if (file.size>32*1024*1024) throw Error("size");
+    const text=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+    if (request!==ticket) return;
+    waiting=parseProgress(text);
+    if (waiting.schema===draftSchema) {
+      const n=unusedDrafts(waiting).length;
+      el("summary").textContent="批次 "+shortBatch+" 匹配。可带入 "+n+" 笔练习意见，保留 "+
+        (waiting.items.length-n)+" 笔已有进度。所有草稿都需人工核实。";
+      el("apply").textContent="仅带入空白订单";
+      el("apply").disabled=!n;
+    } else {
+      const count=waiting.items.filter(i=>i.done).length;
+      el("summary").textContent="批次 "+shortBatch+" 匹配。文件含 "+waiting.items.length+" 笔记录，已跟进 "+
+        count+" 笔。恢复会覆盖当前 "+snapshot().items.length+" 笔记录，包括尚未保存的备注。";
+      el("apply").textContent="用文件替换本页进度";
+      el("apply").disabled=false;
+    }
+    el("preview").hidden=false;
+    explain("");
+  } catch {
+    if (request===ticket) explain("无法恢复。请核对批次号和进度文件格式，本页进度未改变。");
+  } finally {
+    if (request===ticket) reading=false;
+  }
+};
+const flagged=rows.filter(row=>lane(row)==="blocked").length;
+const clean=rows.filter(row=>lane(row)==="priority").length;
+el("trace").textContent="批次 "+shortBatch+" · 原始待复核 "+rows.filter(r=>r.state==="REVIEW").length+
+  " 笔，其中 "+(clean+flagged)+" 笔同币凭据足额。分开 "+flagged+" 笔异常流水后，优先核对 "+clean+" 笔通知。队列数字随跟进减少。";
+el("source").textContent = {manual:"人工标签 · 未运行模型",rules:"关键词规则 · 未运行模型",
+  "spark-v2":"本地 Spark V2 · 通知分类"}[rows[0].source];
+const changed=rows.filter(filters.contrast).length;
+el("compare").hidden=el("contrastOption").hidden=!changed;
+el("compare").textContent="看 Spark 与关键词规则分流不同的 "+changed+" 笔 →";
+el("compare").onclick=()=>{
+  el("query").value="";
+  el("filter").value="contrast";
+  page=0;
+  list();
+};
 const first = rows.find(row => row.job === location.hash.slice(1));
-if (first || !rows.some(pending)) el("filter").value = "all";
-if (first) page = Math.floor(rows.indexOf(first) / size);
-list(first);
+if (first) focusJob(first);
+else if (location.hash==="#contrast" && changed) el("compare").onclick();
+else if (location.hash==="#priority" && clean) el("priority").onclick();
+else if (location.hash==="#blocked" && flagged) el("blocked").onclick();
+else {
+  if (!rows.some(pending)) el("filter").value="all";
+  list();
+}
 </script>
 </body>
 </html>

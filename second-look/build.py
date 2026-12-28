@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 import json
 import re
+import runpy
 
 HERE = Path(__file__).resolve().parent
 SET = HERE.parent / "holdout"
@@ -71,7 +72,13 @@ def prepare():
           "Order-dependent selection")
     inbox = read(RUN / "inbox.json", receipt["inputs"]["inbox.json"])
     messages = {m["id"]: m for m in inbox["messages"]}
-    signals = {s["id"]: s for s in read(RUN / "signals.json", receipt["inputs"]["signals.json"])}
+    predictions = read(RUN / "signals.json", receipt["inputs"]["signals.json"])
+    signals = {s["id"]: s for s in predictions}
+    batch = runpy.run_path(str(HERE.parent / "batch/batch.py"))
+    key = batch["batch_key"]("spark-v2", inbox, statement, predictions, queue)
+    lanes = batch["review_lanes"](inbox, statement, queue)
+    check([job for job, v in lanes.items() if v["lane"] == "priority"] ==
+          [r["job"] for r in cases], "Follow-up and practice selection differ")
     for r in cases:
         s, msg = signals[r["message"]], messages[r["message"]]
         check((msg["text"], msg["job"]) == (r["text"], r["job"]), "Message mismatch")
@@ -98,11 +105,11 @@ def prepare():
               "Unexpected target")
         answers[j] = {"state": target, "label": truth["labels"][r["message"]], "why": NOTES[j]}
     return cases, dict(answers=answers, original=queue["totals"], expected=truth["totals"],
-                       v2Count=len(predicted), expectedCount=len(actual))
+                       v2Count=len(predicted), expectedCount=len(actual)), key
 
 
 def build():
-    cases, feedback = prepare()
+    cases, feedback, key = prepare()
 
     def data(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -111,7 +118,7 @@ def build():
         return (HERE / name).read_text(encoding="utf8").strip()
 
     fields = {"CASES": data(cases), "FEEDBACK": data(feedback), "STYLE": source("style.css"),
-              "APP": source("app.js")}
+              "APP": source("app.js"), "BATCH": key}
     page = re.sub(r"__([A-Z]+)__", lambda m: fields[m[1]], source("template.html"))
     (HERE / "index.html").write_text(page + "\n", encoding="utf8", newline="\n")
     print("Verified and embedded", len(cases), "cases,", len(page.encode("utf8")) + 1, "bytes")

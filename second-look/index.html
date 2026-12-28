@@ -82,6 +82,9 @@ textarea{display:block;width:100%;border-radius:9px;resize:vertical;padding:11px
 .explanation p{margin-bottom:0}
 .different{color:var(--warm)}
 .footbar{margin:18px 0 9px;flex-wrap:wrap}
+.handover{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 17px;margin:14px 0 18px;border-radius:12px;background:#e1f2eb}
+.handover p{font-size:14px;color:#35544d;margin:4px 0 0}
+.handover a{text-decoration:underline;text-underline-offset:3px}
 .origin{margin-right:auto;gap:8px;flex-wrap:wrap}
 .method{margin-bottom:48px}
 .method p{max-width:76ch;margin:10px 0}
@@ -165,6 +168,10 @@ dialog::backdrop{background:#123e3877}
     <button class="link" id="copyCSV" disabled>复制 CSV</button>
     <button class="link" id="restart" disabled>重新开始</button>
   </div>
+  <section class="handover" aria-label="转到跟进表">
+    <div><b>明天接着处理</b><p>先下载已提交的意见，再到 <a href="../batch/example.html#priority">60 单跟进表</a> 选择「恢复进度」。意见作为草稿带入，仍需逐笔核实。</p></div>
+    <button class="btn" id="handover" data-batch="26ad38361225ca1944e6455a201e9bc939ca66be61bd0f576028acacfcc8dbae" disabled>下载意见草稿 ↓</button>
+  </section>
   <details class="method"><summary>这七笔是怎么挑出来的？</summary>
     <p>从 60 笔的 V2 实测结果里，只取转为人工复核的订单。查看同一任务的全部流水，要求流水号没有跨单或内容冲突、每条都为同币种入账、完全重复的记录只计一次，且合计正好等于应收。筛选不读取预设答案。</p>
     <p>Spark 在本地只判断通知类别。程序保留完整通知，再检查流水和文字冲突。建议复核相符要求本次已付款的明确陈述、有效凭据和无未解决的争议。遇到旧消息、更正或提问时，按当前任务的最新有效信息判断。</p>
@@ -209,6 +216,7 @@ function progress(){
   $("done").textContent=decisions.size;
   $("export").disabled=!decisions.size;
   $("copyCSV").disabled=!decisions.size;
+  $("handover").disabled=!decisions.size;
   $("export").title=decisions.size?`导出已复核的 ${decisions.size} 笔，不含未回答的任务`:"提交判断后可导出已复核记录";
   $("restart").disabled=!decisions.size&&!drafts.size;
   $("showSummary").hidden=!complete()||current<0;
@@ -365,14 +373,22 @@ function csv(){
   }
   return "\ufeff"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
 }
-function download(){
+function reviewDraft(){
+  const items=Array.from(decisions,([job,d])=>({
+    job,notes:d.note,opinion:d.value==="MATCH"?"check":"hold"
+  }));
+  return {schema:"receipt-desk.review.v1",batch:$("handover").dataset.batch,items};
+}
+function download(asDraft=false){
   if(!decisions.size)return;
-  const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));
+  const content=asDraft?JSON.stringify(reviewDraft(),null,2):csv();
+  const type=asDraft?"application/json":"text/csv;charset=utf-8";
+  const url=URL.createObjectURL(new Blob([content],{type}));
   const a=document.createElement("a");
-  a.href=url;a.download="receipt-review-"+decisions.size+".csv";
+  a.href=url;a.download="receipt-review-"+decisions.size+(asDraft?".json":".csv");
   document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  notice(`已生成 ${decisions.size} 笔复核记录，不包含未提交的判断。`);
+  notice(asDraft?"请确认已保存 JSON，再到跟进表恢复进度。":`已生成 ${decisions.size} 笔复核记录，不包含未提交的判断。`);
 }
 function updateDraft(e){
   if(current<0||decisions.has(cases[current].job))return;
@@ -396,6 +412,7 @@ document.addEventListener("click",e=>{
     case "next":next();break;
     case "showSummary":showSummary();break;
     case "export":case "getCSV":download();break;
+    case "handover":download(true);break;
     case "copyCSV":
       if(!decisions.size)return;
       $("csvText").value=csv();

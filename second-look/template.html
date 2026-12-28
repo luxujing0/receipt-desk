@@ -36,6 +36,10 @@
     <button class="link" id="copyCSV" disabled>复制 CSV</button>
     <button class="link" id="restart" disabled>重新开始</button>
   </div>
+  <section class="handover" aria-label="转到跟进表">
+    <div><b>明天接着处理</b><p>先下载已提交的意见，再到 <a href="../batch/example.html#priority">60 单跟进表</a> 选择「恢复进度」。意见作为草稿带入，仍需逐笔核实。</p></div>
+    <button class="btn" id="handover" data-batch="__BATCH__" disabled>下载意见草稿 ↓</button>
+  </section>
   <details class="method"><summary>这七笔是怎么挑出来的？</summary>
     <p>从 60 笔的 V2 实测结果里，只取转为人工复核的订单。查看同一任务的全部流水，要求流水号没有跨单或内容冲突、每条都为同币种入账、完全重复的记录只计一次，且合计正好等于应收。筛选不读取预设答案。</p>
     <p>Spark 在本地只判断通知类别。程序保留完整通知，再检查流水和文字冲突。建议复核相符要求本次已付款的明确陈述、有效凭据和无未解决的争议。遇到旧消息、更正或提问时，按当前任务的最新有效信息判断。</p>

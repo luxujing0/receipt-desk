@@ -13,9 +13,17 @@ const document=element("document"),window=element("window"),location={hash:"#H19
 document.getElementById=element;
 element("cases").textContent=script("cases");
 element("feedback").textContent=script("feedback");
+element("handover").dataset.batch=html.match(/id="handover" data-batch="([0-9a-f]{64})"/)[1];
+let saved;
+const links=[];
+document.createElement=tag=>({click(){links.push(this.download)},remove(){}});
+document.body={append(){}};
+const URLMock={createObjectURL(blob){saved=blob;return "blob:test"},revokeObjectURL(){}};
 const context=vm.createContext({document,window,location,history:{replaceState(a,b,h){location.hash=h}},setTimeout(){},clearTimeout(){}});
 const run=s=>vm.runInContext(s,context);
+Object.assign(context,{Blob,URL:URLMock});
 run(script("app"));
+assert.equal(els.handover.disabled,true);
 const click=id=>document.click({target:element(id)});
 const go=hash=>{location.hash=hash;window.hashchange()};
 const choose=value=>els.decision.change({target:{name:"verdict",value}});
@@ -36,6 +44,15 @@ assert.match(els.decision.innerHTML,/&lt;script&gt;/);
 choose("REVIEW");run("record(cases[0])");
 assert.equal(run("decisions.get('H01').value"),"MATCH");
 const partial=run("csv()");
+assert.equal(els.handover.disabled,false);
+click("handover");
+assert.equal(links.at(-1),"receipt-review-1.json");
+const exported=JSON.parse(await saved.text());
+assert.deepEqual(exported.items,[{job:"H01",notes:run("decisions.get('H01').note"),opinion:"check"}]);
+assert.equal(exported.batch,els.handover.dataset.batch);
+click("export");
+assert.equal(links.at(-1),"receipt-review-1.csv");
+assert.equal(Buffer.from(await saved.arrayBuffer()).toString("utf8"),partial);
 element("csvText").select=()=>{};
 click("copyCSV");
 assert.equal(els.copyPanel.open,true);
@@ -51,6 +68,7 @@ click("restart");click("cancel");assert.equal(run("decisions.size"),1);
 for(const [mode,count,missing,extra,usd] of [["truth",7,0,0,0],["MATCH",4,0,78000,6400],["REVIEW",3,174600,0,0]]){
   click("restart");click("resetConfirm");
   assert.equal(run("decisions.size+drafts.size"),0);
+  assert.equal(els.handover.disabled,true);
   assert.equal(els.summary.innerHTML,"");
   for(let i=0;i<7;i++){
     assert.doesNotMatch(els.decision.innerHTML,/预设处理/);
@@ -70,6 +88,11 @@ for(const [mode,count,missing,extra,usd] of [["truth",7,0,0,0],["MATCH",4,0,7800
   assert.equal(rows.CNY.expected,309100);
   assert.equal(run("JSON.stringify(cases)"),data);
   assert.equal(run("csv()").trim().split("\r\n").length,8);
+  click("handover");
+  const transfer=JSON.parse(await saved.text());
+  assert.equal(transfer.items.length,7);
+  assert.equal(transfer.items.filter(i=>i.opinion==="check").length,count===7?4:mode==="MATCH"?7:0);
+  assert.doesNotMatch(JSON.stringify(transfer),/why|answer|amount|matched|due|done|signal|raw/);
   go("#H59");assert.match(els.decision.innerHTML,/已保留第一判断/);
   click("showSummary");assert.equal(els.summary.hidden,false);
 }

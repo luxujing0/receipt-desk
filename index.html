@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="把中英文付款通知与独立流水并排核对。16 单实测回放、7 笔复核练习、60 单封存对照。">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-29wuYgcEnF/uWvlhBfGTgnV5KkTLREPhmAbYxEsRgSw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
   <title>Receipt Desk · 回款核对台</title>
   <style>
@@ -44,6 +44,29 @@
   .slip p.flag{margin:4px 0 0}.slip .o2 .flag{color:#075444;background:#e6f8ee}
   .reuse{display:flex;align-items:center;justify-content:space-between;gap:12px 25px;flex-wrap:wrap;padding:18px 22px;border-radius:13px;background:#e2efea;margin-top:16px}
   .reuse p{font-size:14px;color:#3a5a56;margin-top:4px}.reuse a{font-size:15px}
+  .reuse .entry{background:#07564e;color:white;border-radius:9px;padding:11px 16px;text-decoration:none}
+  .reuse .entry:hover{background:#083f3c}.reuse div{max-width:48em}.reuse p a{font-size:inherit}
+  .guide{margin:15px 4px 0;color:#3a5a56;font-size:14px}.guide summary{cursor:pointer;font-weight:600}
+  .guide p{max-width:86ch;margin:8px 0}.guide summary:focus-visible{outline:3px solid #139bd1;outline-offset:4px}
+  .lead .delta{font-size:14px;color:#cff5e8;margin-top:18px;display:inline-block}
+  .contrast{margin-top:20px;padding:22px;background:white;border-radius:14px;border:1px solid #dce5e4}
+  .contrast h2{font-size:21px;line-height:1.4;letter-spacing:-.3px}
+  .contrast p,.contrast summary{font-size:14px;color:#475f61;margin:7px 0 0}
+  .contrast summary{font-weight:650;color:#006457;cursor:pointer}.contrast summary:focus-visible{outline:3px solid #139bd1}
+  .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+  .pairs a{border-top:3px solid #71b69d;background:#f3f8f6;border-radius:8px;padding:13px 16px;text-decoration:none}
+  .pairs a:last-child{border-color:#d6993f;background:#fff8ed;color:#864912}
+  .pairs a:hover b{text-decoration:underline;text-underline-offset:4px}.pairs p{font-weight:400;color:#294447}
+  .pairs small{display:block;font-size:13px;margin-top:9px}
+  .budget-head,.budget-scale,.budget-row{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+  .budget-head select{font:inherit;font-size:14px;padding:7px 10px;color:inherit;background:#fff;border:1px solid #9cb6af;border-radius:7px}
+  .budget-scale{margin:12px 0;font-size:15px}.budget-scale input{flex:1;min-width:130px;height:32px;accent-color:#07564e;cursor:pointer}
+  .budget-scale b{min-width:6em}.budget-scale input:focus-visible,.budget-head select:focus-visible{outline:3px solid #139bd1;outline-offset:2px}
+  .budget-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px}
+  .budget-results>div{background:#f2f5f5;padding:14px 16px;border-radius:9px}.budget-results>div+div{background:#e5f6ee}
+  .budget-row strong{font-size:18px}.budget-results p{margin-top:4px}.budget-results a{display:inline-block;margin-right:12px}
+  @media(max-width:650px){.budget-results{grid-template-columns:1fr;gap:8px}.budget-results>div{padding:10px 13px}}
+  @media(max-width:800px){.pairs{grid-template-columns:1fr;gap:8px}.contrast{padding:16px}.pairs a{padding:12px}.contrast h2{font-size:19px}}
   @media(max-width:480px){fieldset label,.slip a{font-size:13px}.slip p.flag{font-size:13px}.reuse{padding:16px}}
   </style>
 </head>
@@ -53,8 +76,9 @@
   <section class="lead">
     <div><div class="eyebrow">SPARK X2.6 / SPARKACEHARNESS</div>
       <h1>客户说付了，<br>这笔钱能划掉吗？</h1>
-      <p>16 单里，Spark 把 9 笔最新通知判为已付，核对流水后只有 4 笔相符。试着纠正一次模型判断，给自己留一张明天能接着用的跟进表。</p>
+      <p>16 单里，Spark 读出 9 条「已付」，核对流水后只有 4 笔相符。先试试两个 18，再看哪笔钱还需要自己追问。</p>
       <div class="buttons"><a class="primary" href="studio/index.html#J14">打开回款核对台 →</a><a href="results/receipt-desk.xlsx" download>下载三页 Excel ↓</a></div>
+      <a class="delta" href="#contrast">另测 60 单，Spark 比关键词多判对 1 单。差在哪里？ ↓</a>
     </div>
     <section class="slip" aria-label="试算三种流水结果">
       <h2>J04　图标绘制 <small>约定 18.00 USDC</small></h2>
@@ -85,17 +109,111 @@
       <a href="studio/index.html#J04">查看原始通知、凭据和 Excel 第 8 行 →</a>
     </section>
   </section>
+  <section class="contrast" id="contrast" aria-labelledby="contrast-title">
+    <h2 id="contrast-title">换掉模型，会改变哪几单？</h2>
+    <p>同一批 60 单，原文、流水和核对规则都不动，只替换通知分类。按预设分流，关键词规则对了 <b>54 单</b>，本地 Spark 对了 <b>55 单</b>。两者有 53 单都对、4 单都错。下面是<a href="batch/example.html#contrast">全部 3 笔分歧</a>。</p>
+    <div class="pairs">
+      <a href="batch/example.html#H29"><b>H29　少漏一笔 ↗</b><p>“插图款 14500 聪已转给你，谢谢。”</p><p>关键词没读懂转款。Spark 读为已付，流水金额也相符。</p><small>172 ms · SENT　待复核 → 相符</small></a>
+      <a href="batch/example.html#H57"><b>H57　可以先等 ↗</b><p>“昨晚还在讨论要不要改，今天主编已经确认通过，稿费会随下批账单一起付。”</p><p>已验收，尚未见入账。先等约定账期。</p><small>220 ms · APPROVED　待复核 → 等待</small></a>
+      <a href="batch/example.html#H23"><b>H23　多查了一单 ↗</b><p>“这期周报已交给编辑，等她审核完再通知你。”</p><p>这次关键词读对了。Spark 没认出仍在评审，额外排了一笔复核。</p><small>135 ms · UNCLEAR　等待 → 待复核</small></a>
+    </div>
+    <p>箭头从关键词分流指向 Spark 分流，耗时取自本地单次分类记录。关键词规则仅用 48 单开发样本设计。两种方法都没误列相符，但分别漏了 5 笔和 4 笔。结果限于这批虚构样例。</p>
+    <details><summary>如果所有通知都按「已付」处理，为什么反而找到更多相符订单？</summary>
+      <p>保留原文检查和流水规则，全部标为已付能找回 17 笔里的 15 笔，也会误列 <a href="batch/example.html#H21">H21 的 660 元拒付</a>和 <a href="batch/example.html#H24">H24 承诺明天支付的 64 美元</a>。改用 Spark 会拦住这两笔，却额外漏掉 <a href="batch/example.html#H01">H01 的合并付款</a>和 <a href="batch/example.html#H19">H19 的分笔付款</a>。</p>
+      <p>对比全部已付，Spark 改对了 21 单，改错了 2 单，正确分流从 36 单增至 55 单。这里比较整张待办表。相符笔数和正确分流是不同指标。</p>
+    </details>
+  </section>
+  <section class="contrast" id="budget-review" aria-labelledby="budget-title">
+    <div class="budget-head">
+      <h2 id="budget-title">今天只来得及复核几笔？</h2>
+      <select id="sample" aria-label="选择新版实测样本" autocomplete="off" hidden>
+        <option value="holdout">封存组 · 60 单中 28 笔待复核</option>
+        <option value="validation">开发组 · 48 单中 20 笔待复核</option>
+      </select>
+    </div>
+    <p>同样的复核笔数，换个顺序能看到几笔漏配？先看同币种入账足额、流水无异常的订单，其余接在后面。两组内都保留输入顺序。</p>
+    <div id="comparison" hidden>
+      <div class="budget-scale">
+        <b id="limit"></b>
+        <input id="budget" type="range" min="0" max="28" value="7" aria-label="能够复核的笔数" autocomplete="off">
+      </div>
+      <div class="budget-results" aria-live="polite" aria-atomic="true">
+        <div><div class="budget-row">按输入顺序<strong id="original-count"></strong></div>
+          <p id="original-sum"></p><p id="original-links"></p></div>
+        <div><div class="budget-row">足额无异常优先<strong id="first-count"></strong></div>
+          <p id="first-sum"></p><p id="first-links"></p></div>
+      </div>
+    </div>
+    <noscript><p>封存组只看前 7 笔，按输入顺序可看到 1 笔漏配（168 元），改按足额无异常优先可看到 4 笔（1,746 元）。</p></noscript>
+    <p>封存组的<a href="batch/example.html#priority">7 笔优先订单</a>里，4 笔漏配，另 3 笔仍需核实。足额也不能直接记账，<a href="batch/example.html#blocked">冲正等异常</a>仍要另查。</p>
+    <details><summary>这些数字能说明什么？</summary>
+      <p>这是对两组虚构订单的事后回放。只排新版标为「待复核」的订单，排序不看答案。排好后再按预设答案统计前几笔中本应相符的订单，按币种分别列出约定金额。金额不代表实际收入，也没有测量人工判断的准确率或节省的时间。</p>
+    </details>
+  </section>
   <section class="paths" aria-label="更多核对方式">
-    <a href="second-look/index.html"><b>先试判 7 笔</b><p>每笔都有同币、足额的模拟入账。逐单判断归属，再对照预设理由。</p><span>进入复核练习 →</span></a>
-    <a href="validation/report.html"><b>再检查 60 单</b><p>新版找回 17 笔中的 13 笔。漏掉的 4 笔合计 1,746 元，逐笔查清原因。</p><span>打开逐单报告 →</span></a>
+    <a href="second-look/index.html#H19"><b>先试判 7 笔</b><p>从两笔合计 298 元的流水开始。提交判断后看预设理由，下载意见草稿带到跟进表。</p><span>从 H19 开始 →</span></a>
+    <a href="validation/report.html"><b>检查 60 单实测</b><p>新版找回 17 笔中的 13 笔。漏掉的 4 笔合计 1,746 元，逐笔查清原因。</p><span>打开逐单报告 →</span></a>
     <a href="studio/index.html#results"><b>追溯原始记录</b><p>核对两轮重启实测、18 条模型回答和工作簿。查看第一次请求耗时为何计入统计。</p><span>查看原版实测 →</span></a>
   </section>
   <section class="reuse">
-    <div><h2 style="font-size:18px">把这套办法用在下一批订单</h2>
-    <p>从 60 单实测结果里找出一笔，写跟进备注并导出 CSV。下载源码后可换成自己的虚构样表，在本机重跑。</p></div>
-    <a href="batch/example.html#H19">打开样例跟进页 →</a>
+    <div><h2 style="font-size:18px">今天核一笔，明天接着办</h2>
+    <p>42 笔待办中，7 笔值得先读原话。对照 <a href="batch/example.html#H19">H19 的分笔入账</a> 和 <a href="batch/example.html#H32">H32 的冲正</a>。选意见、写依据，保存进度后关页重开，用「恢复进度」接着做。</p></div>
+    <a class="entry" href="batch/example.html#priority">打开 7 笔优先队列 →</a>
   </section>
+  <details class="guide" lang="en"><summary>English · Verify one payment in a minute</summary>
+    <p>Switch the three statement options for J04 above. All three reuse one local Spark prediction, SENT. Only a valid 18 USDC credit passes. The original 18 USD line is in the wrong currency. Check row 8 on the second sheet of the <a href="results/receipt-desk.xlsx">original workbook</a>.</p>
+    <p>For a missed match, <a href="batch/example.html#H19">open H19</a>. The notice says the payer settled in two parts. The records add to 100 + 198 = 298 CNY. Spark returned REVIEW, so the matched amount stays zero. Select a review opinion, add a note, and use 保存进度 to save a local JSON file. Reopen the page and select 恢复进度 to preview the file before restoring it.</p>
+    <p>All examples are fictional. The pages replay local inference. An exact amount still needs a person to verify its source. No bank connection or model download is needed to inspect the results.</p>
+  </details>
 </main>
-<footer><p>三种流水结果由同一规则预先复算，不更改原记录。页面不连接账户，不自动记账。模型只读通知，金额由程序核对。人为调整可导出，刷新后清空。</p><a href="https://github.com/luxujing0/receipt-desk#readme">复现说明与 AI 分工</a><a href="https://github.com/luxujing0/receipt-desk/archive/refs/heads/main.zip">下载离线包 ↓</a></footer>
+<footer><p>J04 的三种流水结果共用一次模型输出。页面不连账户，不记账。离开前请保存进度或导出记录。</p><a href="https://github.com/luxujing0/receipt-desk#readme">复现说明与 AI 分工</a><a href="https://github.com/luxujing0/receipt-desk/archive/refs/heads/main.zip">下载离线包 ↓</a></footer>
+<script>
+// Source order and lane assignments are fixed independently of the scoring key.
+const batches = {
+  "holdout": {
+    "order": ["H01","H06","H07","H10","H13","H15","H18","H19","H21","H23","H24","H27","H28","H31","H32","H35","H38","H39","H41","H44","H45","H46","H49","H50","H55","H56","H58","H59"],
+    "priority": ["H01","H19","H21","H24","H28","H31","H59"],
+    "missed": {"H01":["CNY",16800],"H19":["CNY",29800],"H31":["CNY",72000],"H59":["CNY",56000]}
+  },
+  "validation": {
+    "order": ["V05","V07","V12","V18","V19","V21","V22","V27","V28","V29","V32","V33","V35","V37","V38","V39","V41","V42","V44","V46"],
+    "priority": ["V18","V19","V27","V32","V39","V41"],
+    "missed": {"V27":["sats",8200],"V39":["USDC",3550]}
+  }
+};
+const get = id => document.getElementById(id);
+const budget = get("budget"), sample = get("sample");
+function showBudget() {
+  const {order, priority, missed} = batches[sample.value];
+  const ranked = priority.concat(order.filter(job => !priority.includes(job)));
+  budget.max = order.length;
+  const limit = budget.valueAsNumber;
+  get("limit").textContent = "看前 " + limit + " 笔";
+  budget.setAttribute("aria-valuetext", limit + " 笔，共 " + order.length + " 笔");
+  for (const [id, list] of [["original", order], ["first", ranked]]) {
+    const found = list.slice(0, limit).filter(job => Object.hasOwn(missed, job));
+    const totals = new Map();
+    const links = get(id + "-links");
+    links.replaceChildren();
+    for (const job of found) {
+      const [unit, amount] = missed[job];
+      totals.set(unit, (totals.get(unit) || 0) + amount);
+      const link = document.createElement("a");
+      link.href = "validation/report.html#" + job;
+      link.textContent = job;
+      links.append(link);
+    }
+    const amounts = Array.from(totals, ([unit, amount]) => unit === "sats"
+      ? amount.toLocaleString("zh-CN") + " 聪"
+      : (amount / 100).toLocaleString("zh-CN", {minimumFractionDigits:2}) + " " + unit);
+    get(id + "-count").textContent = "覆盖 " + found.length + " / " + Object.keys(missed).length + " 笔漏配";
+    get(id + "-sum").textContent = amounts.length ? "约定 " + amounts.join(" · ") : "所选范围没有漏配订单";
+  }
+}
+budget.addEventListener("input", showBudget);
+sample.addEventListener("change", showBudget);
+showBudget();
+sample.hidden = get("comparison").hidden = false;
+</script>
 </body>
 </html>

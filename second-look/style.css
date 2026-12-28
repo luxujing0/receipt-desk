@@ -73,6 +73,9 @@ textarea{display:block;width:100%;border-radius:9px;resize:vertical;padding:11px
 .explanation p{margin-bottom:0}
 .different{color:var(--warm)}
 .footbar{margin:18px 0 9px;flex-wrap:wrap}
+.handover{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 17px;margin:14px 0 18px;border-radius:12px;background:#e1f2eb}
+.handover p{font-size:14px;color:#35544d;margin:4px 0 0}
+.handover a{text-decoration:underline;text-underline-offset:3px}
 .origin{margin-right:auto;gap:8px;flex-wrap:wrap}
 .method{margin-bottom:48px}
 .method p{max-width:76ch;margin:10px 0}

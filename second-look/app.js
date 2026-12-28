@@ -26,6 +26,7 @@ function progress(){
   $("done").textContent=decisions.size;
   $("export").disabled=!decisions.size;
   $("copyCSV").disabled=!decisions.size;
+  $("handover").disabled=!decisions.size;
   $("export").title=decisions.size?`导出已复核的 ${decisions.size} 笔，不含未回答的任务`:"提交判断后可导出已复核记录";
   $("restart").disabled=!decisions.size&&!drafts.size;
   $("showSummary").hidden=!complete()||current<0;
@@ -182,14 +183,22 @@ function csv(){
   }
   return "\ufeff"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
 }
-function download(){
+function reviewDraft(){
+  const items=Array.from(decisions,([job,d])=>({
+    job,notes:d.note,opinion:d.value==="MATCH"?"check":"hold"
+  }));
+  return {schema:"receipt-desk.review.v1",batch:$("handover").dataset.batch,items};
+}
+function download(asDraft=false){
   if(!decisions.size)return;
-  const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));
+  const content=asDraft?JSON.stringify(reviewDraft(),null,2):csv();
+  const type=asDraft?"application/json":"text/csv;charset=utf-8";
+  const url=URL.createObjectURL(new Blob([content],{type}));
   const a=document.createElement("a");
-  a.href=url;a.download="receipt-review-"+decisions.size+".csv";
+  a.href=url;a.download="receipt-review-"+decisions.size+(asDraft?".json":".csv");
   document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  notice(`已生成 ${decisions.size} 笔复核记录，不包含未提交的判断。`);
+  notice(asDraft?"请确认已保存 JSON，再到跟进表恢复进度。":`已生成 ${decisions.size} 笔复核记录，不包含未提交的判断。`);
 }
 function updateDraft(e){
   if(current<0||decisions.has(cases[current].job))return;
@@ -213,6 +222,7 @@ document.addEventListener("click",e=>{
     case "next":next();break;
     case "showSummary":showSummary();break;
     case "export":case "getCSV":download();break;
+    case "handover":download(true);break;
     case "copyCSV":
       if(!decisions.size)return;
       $("csvText").value=csv();
